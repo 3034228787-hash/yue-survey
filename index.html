@@ -1348,6 +1348,14 @@
     requestTimeoutMs: 12000
   };
 
+  // 正式版自动汇总：KVdb 公共桶（免费桶约 3 个月，不手动清理）。
+  // 数据公开、请勿收集敏感信息；到期前在统计后台导出 CSV 即可长期留存。
+  const CLOUD = {
+    enabled: true,
+    endpoint: 'https://kvdb.io',
+    bucket: 'HtcDCXpJQPT3NzodMWNJHr'
+  };
+
   const DRAFT_KEY = 'gz-yue-survey-draft-v1';
   const SUBMISSIONS_KEY = 'gz-yue-survey-submissions-v1';
   const LAST_KEY = 'gz-yue-survey-last-v1';
@@ -2219,7 +2227,7 @@
       durationSec: durationSec,
       answers: JSON.parse(JSON.stringify(app.answers)),
       display: buildDisplay(),
-      meta: { mode: CONFIG.mode, language: 'zh-CN' }
+      meta: { mode: CLOUD.enabled ? 'kvdb' : CONFIG.mode, language: 'zh-CN' }
     };
   }
 
@@ -2343,6 +2351,52 @@
     }
   }
 
+  async function pushCloudResponse(payload) {
+    const key = 'resp-' + payload.id;
+    const res = await fetch(CLOUD.endpoint + '/' + CLOUD.bucket + '/' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  }
+
+  function updateFormalStatus(state, message) {
+    const el = $('#submitStatus');
+    if (!el) return;
+    el.className = 'submit-status';
+    if (state === 'pending') {
+      el.classList.add('is-ok');
+      el.innerHTML = '<strong>正在提交：</strong>作答正在同步到统计平台…';
+    } else if (state === 'ok') {
+      el.classList.add('is-ok');
+      el.innerHTML = '<strong>已提交：</strong>作答已进入统计平台，不需要再回传文件；如需留底，可以复制作答文本。';
+      const download = $('#downloadBtn');
+      if (download) download.hidden = true;
+    } else {
+      el.classList.add('is-error');
+      el.innerHTML = '<strong>自动提交失败：</strong>' + escapeHtml(message || '网络错误') +
+        '<br>作答已保存在本机，请下载作答文件发给调查员；网络恢复后可以重新提交。';
+      const download = $('#downloadBtn');
+      if (download) download.hidden = false;
+    }
+  }
+
+  function markCloudResult(payload, ok, error) {
+    payload.meta = payload.meta || {};
+    payload.meta.cloud = !!ok;
+    payload.meta.cloudError = error || null;
+    try {
+      const list = readSubmissions();
+      const idx = list.findIndex(function (x) { return x.id === payload.id; });
+      if (idx >= 0) {
+        list[idx] = payload;
+        localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
+      }
+      localStorage.setItem(LAST_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
   function finalize(payload, status) {
     app.submitted = true;
     payload.meta = payload.meta || {};
@@ -2352,6 +2406,17 @@
     storeSubmission(payload);
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
     renderDone(payload, status);
+    if (CLOUD.enabled) {
+      updateFormalStatus('pending');
+      pushCloudResponse(payload).then(function () {
+        markCloudResult(payload, true, null);
+        updateFormalStatus('ok');
+      }).catch(function (err) {
+        const msg = err && err.message ? err.message : '网络错误';
+        markCloudResult(payload, false, msg);
+        updateFormalStatus('error', msg);
+      });
+    }
   }
 
   function renderDone(payload, status) {
@@ -2381,7 +2446,9 @@
       statusEl.classList.add('is-ok');
       statusEl.innerHTML = '<strong>已成功提交。</strong>你的回答已发送给调查员，不需要再回传文件。';
     } else {
-      statusEl.innerHTML = '<strong>本页为离线版：</strong>作答只保存在你的浏览器中，没有上传到任何服务器。请下载作答文件，通过微信或邮件发给调查员；也可以复制作答文本直接发送。';
+      statusEl.innerHTML = CLOUD.enabled
+        ? '<strong>正在提交：</strong>作答已保存在本机，正在同步到统计平台…'
+        : '<strong>本页为离线版：</strong>作答只保存在你的浏览器中，没有上传到任何服务器。请下载作答文件，通过微信或邮件发给调查员；也可以复制作答文本直接发送。';
     }
 
     $('#retryBtn').hidden = !(status && status.error) || CONFIG.mode === 'local';
@@ -2463,6 +2530,11 @@
         error: meta.submitError || null,
         restored: true
       });
+      if (CLOUD.enabled) {
+        if (meta.cloud) updateFormalStatus('ok');
+        else if (meta.cloudError) updateFormalStatus('error', meta.cloudError);
+        else updateFormalStatus('error', '这份记录没有上传到统计平台');
+      }
       return true;
     } catch (e) { return false; }
   }

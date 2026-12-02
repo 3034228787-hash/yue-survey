@@ -54,6 +54,8 @@
   .test-notice a{color:#7a5529;font-weight:600;text-decoration:none;border-bottom:1px dotted rgba(122,85,41,.5);white-space:nowrap}
   .test-notice-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .test-notice .link-btn{color:#7a5529;font-size:10.5px}
+  .sync-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 2px 0;color:var(--muted);font-size:10.5px}
+  .sync-line .link-btn{font-size:10.5px}
   .remote-status{font-size:10px;color:#8b662f;white-space:nowrap}
   .remote-status.is-error{color:#a94a2f}
   .intro{
@@ -194,28 +196,29 @@
       <span class="seal" aria-hidden="true">粤</span>
       <div>
         <h1 id="adminTitle">广州大学生粤语使用调查 · 统计后台</h1>
-        <p>LOCAL DASHBOARD · 本地版</p>
+        <p>AUTO DASHBOARD · 自动汇总</p>
       </div>
     </div>
     <div class="top-actions">
-      <span class="local-badge" id="modeBadge">数据只在这个浏览器</span>
+      <span class="local-badge" id="modeBadge">云端自动汇总</span>
       <a href="index.html" id="backSurvey">← 返回问卷</a>
     </div>
   </header>
 
   <div class="test-notice" id="testNotice" hidden>
     <span><strong>测试数据</strong> 当前只显示测试版作答与演示数据，不会影响正式样本。</span>
-    <span class="remote-status" id="remoteStatus">正在同步云端测试数据…</span>
-    <div class="test-notice-actions">
-      <button type="button" class="link-btn" id="refreshRemoteBtn">刷新云端</button>
-      <a href="test.html">去测试问卷 →</a>
-    </div>
+    <a href="test.html">去测试问卷 →</a>
+  </div>
+
+  <div class="sync-line">
+    <span class="remote-status" id="remoteStatus">正在同步云端数据…</span>
+    <button type="button" class="link-btn" id="refreshRemoteBtn">刷新云端</button>
   </div>
 
   <section class="intro">
     <div>
       <h2>把回答，变成看得见的分布。</h2>
-      <p>这里展示当前浏览器中保存的作答；也可以导入受访者下载的 JSON 文件，合并后查看汇总、导出 CSV。所有计算都在本机完成，不会上传。</p>
+      <p>这里自动汇总正式问卷的云端作答，每 15 秒刷新一次；也可以导入 JSON 文件合并查看。数据保存在公开临时桶中，请勿收集敏感信息，并定期导出 CSV 留底。</p>
     </div>
     <div class="toolbar">
       <button type="button" class="btn primary" id="importBtn">
@@ -231,7 +234,7 @@
 
   <div class="empty" id="emptyState">
     <h3>还没有收到作答</h3>
-    <p>如果问卷是「离线版」，填写者提交后会下载一个 JSON 文件。把那些文件拖进来，或点击上方「导入 JSON」，就能在这里汇总。<br>如果问卷已经接入飞书机器人或自建接口，请从对应后台导出数据后导入。</p>
+    <p>云端还没有收到作答。可以稍后点上方「刷新云端」，或导入 JSON 文件查看。<br>测试版数据请打开 <code>admin.html?test=1</code>。</p>
     <button type="button" class="btn primary" id="emptyImportBtn">导入第一份作答</button>
   </div>
 
@@ -298,7 +301,7 @@
   </div>
 
   <footer class="footer">
-    <span>《社会调查方法》课程调查小组 · 本页不上传任何数据</span>
+    <span>《社会调查方法》课程调查小组 · 数据来自公开临时存储，请定期导出</span>
     <span><a href="index.html" id="footerSurvey">返回问卷</a> · 建议用 Chrome / Edge 打开</span>
   </footer>
 </div>
@@ -325,6 +328,10 @@
   const REMOTE_TEST = {
     endpoint: 'https://ntfy.sh',
     topic: 'yue-survey-test-2026-12-02-a7f3c9'
+  };
+  const FORMAL_CLOUD = {
+    endpoint: 'https://kvdb.io',
+    bucket: 'HtcDCXpJQPT3NzodMWNJHr'
   };
   const SHORT_REGION = {
     '广州市': '广州',
@@ -412,43 +419,63 @@
     return { added, skipped };
   }
 
-  async function fetchRemoteTest() {
+  async function fetchRemote() {
     const statusEl = $('#remoteStatus');
     if (statusEl) {
       statusEl.className = 'remote-status';
-      statusEl.textContent = '正在同步云端测试数据…';
+      statusEl.textContent = TEST_MODE ? '正在同步云端测试数据…' : '正在同步云端正式数据…';
     }
     try {
-      const res = await fetch(REMOTE_TEST.endpoint + '/' + REMOTE_TEST.topic + '/json?poll=1&since=all', { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const text = await res.text();
-      const remote = [];
-      text.split(/\r?\n/).forEach(function (line) {
-        if (!line.trim()) return;
-        let event;
-        try { event = JSON.parse(line); } catch (e) { return; }
-        if (!event || event.event !== 'message' || !event.message) return;
-        try {
-          const payload = JSON.parse(event.message);
-          if (payload && payload.id && payload.answers) remote.push(payload);
-        } catch (e) {}
-      });
+      let remote = [];
+      if (TEST_MODE) {
+        const res = await fetch(REMOTE_TEST.endpoint + '/' + REMOTE_TEST.topic + '/json?poll=1&since=all', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        text.split(/\r?\n/).forEach(function (line) {
+          if (!line.trim()) return;
+          let event;
+          try { event = JSON.parse(line); } catch (e) { return; }
+          if (!event || event.event !== 'message' || !event.message) return;
+          try {
+            const payload = JSON.parse(event.message);
+            if (payload && payload.id && payload.answers) remote.push(payload);
+          } catch (e) {}
+        });
+      } else {
+        const base = FORMAL_CLOUD.endpoint + '/' + FORMAL_CLOUD.bucket;
+        const listRes = await fetch(base + '/?prefix=resp-&t=' + Date.now(), { cache: 'no-store' });
+        if (!listRes.ok) throw new Error('HTTP ' + listRes.status);
+        const listText = await listRes.text();
+        const keys = listText.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        for (let i = 0; i < keys.length; i += 6) {
+          const chunk = keys.slice(i, i + 6);
+          const values = await Promise.all(chunk.map(function (key) {
+            return fetch(base + '/' + encodeURIComponent(key), { cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .catch(function () { return null; });
+          }));
+          values.forEach(function (v) {
+            if (v && v.id && v.answers) remote.push(v);
+          });
+        }
+      }
       const result = mergeResponses(remote);
       if (result.added) {
         saveLocal();
         renderAll();
       }
       if (statusEl) {
-        statusEl.textContent = '云端已同步：' + remote.length + ' 份测试作答（约 12 小时）' +
+        statusEl.textContent = '云端已同步：' + remote.length + ' 份' + (TEST_MODE ? '测试' : '正式') + '作答' +
+          (TEST_MODE ? '（约 12 小时）' : '') +
           (result.added ? '（新增 ' + result.added + '）' : '');
       }
-      if (result.added) toast('已从云端合并 ' + result.added + ' 份测试作答。');
+      if (result.added) toast('已从云端合并 ' + result.added + ' 份' + (TEST_MODE ? '测试' : '正式') + '作答。');
     } catch (e) {
       if (statusEl) {
         statusEl.classList.add('is-error');
         statusEl.textContent = '云端同步失败，仅显示本机数据';
       }
-      toast('云端测试统计暂时不可用：' + (e.message || '网络错误'));
+      toast('云端统计暂时不可用：' + (e.message || '网络错误'));
     }
   }
 
@@ -772,11 +799,9 @@
       if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) handleFiles(ev.dataTransfer.files);
     });
     const refreshRemote = $('#refreshRemoteBtn');
-    if (refreshRemote) refreshRemote.addEventListener('click', fetchRemoteTest);
-    if (TEST_MODE) {
-      fetchRemoteTest();
-      setInterval(fetchRemoteTest, 15000);
-    }
+    if (refreshRemote) refreshRemote.addEventListener('click', fetchRemote);
+    fetchRemote();
+    setInterval(fetchRemote, 15000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
