@@ -150,6 +150,16 @@
   .test-tools-panel button:hover,
   .test-tools-panel a:hover{background:#f7efdf}
   .test-tools-panel .danger{color:#a94a2f}
+  .test-tools-note{
+    margin:0 0 4px;
+    padding:6px 7px;
+    border-radius:6px;
+    background:#fff5df;
+    color:#8b662f;
+    font-size:10px;
+    line-height:1.55;
+    font-weight:400;
+  }
   .skip-link{
     position:absolute;
     left:16px;
@@ -1148,6 +1158,19 @@
   .submit-status.is-ok{background:var(--jade-soft);color:var(--teal-700)}
   .submit-status.is-error{background:#fff1ea;color:#8f3d25}
   .submit-status strong{font-weight:700}
+  .cloud-status{
+    margin:9px 0 0;
+    padding:9px 12px;
+    border-radius:9px;
+    background:var(--paper-soft);
+    color:var(--ink-soft);
+    font-size:11px;
+    line-height:1.65;
+    text-align:left;
+  }
+  .cloud-status.is-ok{background:var(--jade-soft);color:var(--teal-700)}
+  .cloud-status.is-error{background:#fff1ea;color:#8f3d25}
+  .cloud-status.is-pending{color:var(--muted)}
 
   .site-footer{
     display:flex;
@@ -1317,15 +1340,16 @@
 </head>
 <body>
 <div class="test-banner">
-  <div><strong>测试模式</strong> 本次提交会保存用于验证，但不会计入正式样本。</div>
+  <div><strong>测试模式</strong> 本次提交会保存用于验证，不会计入正式样本，并同步到公开的测试统计（约保留 12 小时）。</div>
   <div class="test-banner-actions">
     <details class="test-tools">
       <summary>测试工具</summary>
       <div class="test-tools-panel">
+        <p class="test-tools-note">测试作答会同步到公开测试通道，约 12 小时后自动清空；请勿填写真实敏感信息。</p>
         <button type="button" id="randomFillBtn">随机填完，直接到提交页</button>
         <button type="button" id="demoDataBtn">生成 20 份演示数据</button>
         <a href="admin.html?test=1" target="_blank" rel="noopener">查看测试统计</a>
-        <button type="button" class="danger" id="clearTestBtn">清空测试数据</button>
+        <button type="button" class="danger" id="clearTestBtn">清空本机测试数据</button>
       </div>
     </details>
     <a href="index.html">返回正式版</a>
@@ -1411,6 +1435,7 @@
         <p class="done-sub" id="doneSub">你的作答已经记录。每一份认真回答，都会让这份课程调查更接近真实。</p>
         <div class="done-summary" id="doneSummary"></div>
         <div class="submit-status" id="submitStatus"></div>
+        <div class="cloud-status" id="cloudStatus" hidden></div>
         <div class="done-actions">
           <button type="button" class="btn btn-primary" id="downloadBtn">下载我的作答</button>
           <button type="button" class="btn btn-ghost" id="copyBtn">复制作答文本</button>
@@ -1461,6 +1486,13 @@
   const DRAFT_KEY = 'gz-yue-survey-test-draft-v1';
   const SUBMISSIONS_KEY = 'gz-yue-survey-test-submissions-v1';
   const LAST_KEY = 'gz-yue-survey-test-last-v1';
+
+  // 测试版专用的公开收集通道：ntfy.sh 公共主题，跨设备自动汇总。
+  // 数据公开、约 12 小时后自动清空，仅用于测试演示，请勿填写真实敏感信息。
+  const TEST_CLOUD = {
+    endpoint: 'https://ntfy.sh',
+    topic: 'yue-survey-test-2026-12-02-a7f3c9'
+  };
 
   const AGREE_SCALE = ['完全不符合', '比较不符合', '一般', '比较符合', '完全符合'];
   const FREQ_SCALE = ['从不', '很少', '有时', '经常', '总是'];
@@ -2453,6 +2485,33 @@
     }
   }
 
+  async function pushTestResponse(payload) {
+    const res = await fetch(TEST_CLOUD.endpoint + '/' + TEST_CLOUD.topic, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json().catch(function () { return null; });
+  }
+
+  function setCloudStatus(state, message) {
+    const el = $('#cloudStatus');
+    if (!el) return;
+    el.hidden = false;
+    el.className = 'cloud-status';
+    if (state === 'pending') {
+      el.classList.add('is-pending');
+      el.textContent = '正在同步到云端测试统计…';
+    } else if (state === 'ok') {
+      el.classList.add('is-ok');
+      el.textContent = '已自动同步到云端测试统计（约保留 12 小时）。换一台设备打开“查看测试统计”，也能看到这份作答。';
+    } else {
+      el.classList.add('is-error');
+      el.textContent = '云端同步失败：' + (message || '网络错误') + '。作答仍保存在本机，可在测试统计的本机数据中查看。';
+    }
+  }
+
   function finalize(payload, status) {
     app.submitted = true;
     payload.meta = payload.meta || {};
@@ -2462,6 +2521,12 @@
     storeSubmission(payload);
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
     renderDone(payload, status);
+    setCloudStatus('pending');
+    pushTestResponse(payload).then(function () {
+      setCloudStatus('ok');
+    }).catch(function (err) {
+      setCloudStatus('error', err && err.message ? err.message : '网络错误');
+    });
   }
 
   function renderDone(payload, status) {
@@ -2491,7 +2556,7 @@
       statusEl.classList.add('is-ok');
       statusEl.innerHTML = '<strong>已成功提交。</strong>你的回答已发送给调查员，不需要再回传文件。';
     } else {
-      statusEl.innerHTML = '<strong>本页为离线版：</strong>作答只保存在你的浏览器中，没有上传到任何服务器。请下载作答文件，通过微信或邮件发给调查员；也可以复制作答文本直接发送。';
+      statusEl.innerHTML = '<strong>测试版：</strong>作答已保存在本机，并会同步到公开的云端测试统计；同步结果见下方。';
     }
 
     $('#retryBtn').hidden = !(status && status.error) || CONFIG.mode === 'local';
@@ -2638,7 +2703,7 @@
     }
   }
   function clearTestData() {
-    if (!window.confirm('清空本测试页的草稿、作答和演示数据？正式版数据不会受影响。')) return;
+    if (!window.confirm('清空本机测试页的草稿、作答和演示数据？正式版数据不会受影响；云端已同步的测试消息不会被删除。')) return;
     try {
       localStorage.removeItem(DRAFT_KEY);
       localStorage.removeItem(SUBMISSIONS_KEY);
