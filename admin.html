@@ -45,6 +45,13 @@
   .top-actions a:hover{background:rgba(255,255,255,.08);color:#fff}
   .local-badge{font-size:10px;color:#cfe6dc;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:4px 8px;white-space:nowrap}
 
+  .test-notice{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin:14px 2px 0;padding:9px 13px;border:1px solid rgba(190,143,74,.28);border-radius:9px;
+    background:#fff5df;color:#77552a;font-size:11px;line-height:1.6;
+  }
+  .test-notice strong{color:#8b5e2a;margin-right:4px}
+  .test-notice a{color:#7a5529;font-weight:600;text-decoration:none;border-bottom:1px dotted rgba(122,85,41,.5);white-space:nowrap}
   .intro{
     display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
     margin:28px 2px 20px;
@@ -182,15 +189,20 @@
     <div class="brand">
       <span class="seal" aria-hidden="true">粤</span>
       <div>
-        <h1>广州大学生粤语使用调查 · 统计后台</h1>
+        <h1 id="adminTitle">广州大学生粤语使用调查 · 统计后台</h1>
         <p>LOCAL DASHBOARD · 本地版</p>
       </div>
     </div>
     <div class="top-actions">
-      <span class="local-badge">数据只在这个浏览器</span>
-      <a href="index.html">← 返回问卷</a>
+      <span class="local-badge" id="modeBadge">数据只在这个浏览器</span>
+      <a href="index.html" id="backSurvey">← 返回问卷</a>
     </div>
   </header>
+
+  <div class="test-notice" id="testNotice" hidden>
+    <span><strong>测试数据</strong> 当前只显示测试版作答与演示数据，不会影响正式样本。</span>
+    <a href="test.html">去测试问卷 →</a>
+  </div>
 
   <section class="intro">
     <div>
@@ -279,7 +291,7 @@
 
   <footer class="footer">
     <span>《社会调查方法》课程调查小组 · 本页不上传任何数据</span>
-    <span><a href="index.html">返回问卷</a> · 建议用 Chrome / Edge 打开</span>
+    <span><a href="index.html" id="footerSurvey">返回问卷</a> · 建议用 Chrome / Edge 打开</span>
   </footer>
 </div>
 
@@ -300,7 +312,8 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'gz-yue-survey-submissions-v1';
+  const TEST_MODE = new URLSearchParams(location.search).get('test') === '1';
+  const STORAGE_KEY = TEST_MODE ? 'gz-yue-survey-test-submissions-v1' : 'gz-yue-survey-submissions-v1';
   const SHORT_REGION = {
     '广州市': '广州',
     '广东省内其他粤语地区（佛山、东莞、中山、珠海、江门、肇庆、清远等）': '粤语地区',
@@ -465,7 +478,7 @@
   function renderKpis() {
     const total = all.length;
     $('#kpiTotal').innerHTML = total + '<small>份</small>';
-    $('#kpiTotalSub').textContent = total ? '含本地保存与导入数据' : '等待第一份数据';
+    $('#kpiTotalSub').textContent = TEST_MODE ? '测试数据，不计入正式样本' : (total ? '含本地保存与导入数据' : '等待第一份数据');
     const today = new Date();
     const y = today.getFullYear(), m = today.getMonth(), d = today.getDate();
     const todayCount = all.filter(r => {
@@ -643,7 +656,7 @@
     });
     const csv = '\uFEFF' + header.map(csvEscape).join(',') + '\n' + rows.join('\n');
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    download('粤语调查_汇总_' + stamp + '.csv', csv, 'text/csv;charset=utf-8');
+    download((TEST_MODE ? '粤语调查_测试汇总_' : '粤语调查_汇总_') + stamp + '.csv', csv, 'text/csv;charset=utf-8');
     toast('CSV 已导出，可用 Excel 打开。');
   }
   function exportJson() {
@@ -654,19 +667,32 @@
       count: all.length,
       responses: all
     };
-    download('粤语调查_汇总_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(bundle, null, 2), 'application/json;charset=utf-8');
+    download((TEST_MODE ? '粤语调查_测试汇总_' : '粤语调查_汇总_') + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(bundle, null, 2), 'application/json;charset=utf-8');
     toast('JSON 已导出。');
   }
   function clearAll() {
     if (!all.length) return;
-    if (!window.confirm('确定清空当前浏览器中的 ' + all.length + ' 条作答吗？建议先导出 CSV 或 JSON。')) return;
+    if (!window.confirm('确定清空当前浏览器中的 ' + all.length + ' 条' + (TEST_MODE ? '测试' : '') + '作答吗？建议先导出 CSV 或 JSON。')) return;
     all = [];
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     renderAll();
-    toast('已清空本地数据。');
+    toast(TEST_MODE ? '已清空测试数据。' : '已清空本地数据。');
   }
 
   function init() {
+    if (TEST_MODE) {
+      document.title = '测试统计 · 广州大学生粤语使用调查';
+      const title = $('#adminTitle');
+      if (title) title.textContent = '广州大学生粤语使用调查 · 测试统计';
+      const badge = $('#modeBadge');
+      if (badge) badge.textContent = '测试数据';
+      const notice = $('#testNotice');
+      if (notice) notice.hidden = false;
+      const back = $('#backSurvey');
+      if (back) { back.href = 'test.html'; back.textContent = '← 返回测试问卷'; }
+      const foot = $('#footerSurvey');
+      if (foot) { foot.href = 'test.html'; foot.textContent = '返回测试问卷'; }
+    }
     all = readLocal().map(normalize).sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
     renderAll();
 

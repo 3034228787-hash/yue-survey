@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3f3c">
+<meta name="description" content="广州大学生粤语使用的场景、动机与地方认同——匿名课程调查问卷，约 3 分钟。">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>测试版 · 广州大学生粤语使用调查</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3f3c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f7f2e7' font-family='serif'%3E粤%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#17302e;
+    --ink-soft:#52645f;
+    --muted:#7b8a85;
+    --teal-950:#092f2d;
+    --teal-900:#0d3f3c;
+    --teal-700:#14655d;
+    --teal-500:#2a8b7d;
+    --jade:#8bc4b4;
+    --jade-soft:#e7f3ed;
+    --cream:#f7f2e7;
+    --paper:#fffdf8;
+    --paper-soft:#fbf8f1;
+    --coral:#d97757;
+    --coral-deep:#b4472e;
+    --line:rgba(23,48,46,.12);
+    --line-soft:rgba(23,48,46,.07);
+    --shadow:0 30px 90px rgba(13,63,60,.14);
+    --radius:28px;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+    --mono:"SFMono-Regular","Cascadia Code","Consolas","Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:clip;
+    color:var(--ink);
+    font-family:var(--sans);
+    background:
+      radial-gradient(circle at 8% 6%, rgba(139,196,180,.28), transparent 34%),
+      radial-gradient(circle at 92% 88%, rgba(217,119,87,.13), transparent 38%),
+      linear-gradient(135deg,#f8f4ea 0%,#f3efe3 52%,#f7f1e5 100%);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.36;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2314655d' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M0 80a80 80 0 0 1 160 0'/%3E%3Cpath d='M0 80a60 60 0 0 1 120 0'/%3E%3Cpath d='M0 80a40 40 0 0 1 80 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:160px 160px;
+    z-index:0;
+  }
+  ::selection{background:rgba(139,196,180,.45)}
+  .test-banner{
+    position:relative;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px 18px;
+    flex-wrap:wrap;
+    padding:9px 20px;
+    border-bottom:1px solid rgba(190,143,74,.28);
+    background:linear-gradient(90deg,#fff5df,#fdf0d4 60%,#f8e8c6);
+    color:#77552a;
+    font-size:12px;
+    line-height:1.55;
+  }
+  .test-banner strong{
+    display:inline-block;
+    margin-right:5px;
+    padding:2px 7px;
+    border-radius:4px;
+    background:#8b5e2a;
+    color:#fff8e9;
+    font-size:10px;
+    letter-spacing:.08em;
+    vertical-align:1px;
+  }
+  .test-banner-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .test-banner a{
+    color:#7a5529;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px dotted rgba(122,85,41,.5);
+    white-space:nowrap;
+  }
+  .test-banner a:hover{border-bottom-style:solid}
+  .test-tools{position:relative}
+  .test-tools summary{
+    list-style:none;
+    cursor:pointer;
+    padding:4px 9px;
+    border:1px solid rgba(139,94,42,.28);
+    border-radius:999px;
+    background:rgba(255,253,248,.55);
+    font-size:11px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .test-tools summary::-webkit-details-marker{display:none}
+  .test-tools[open] summary{background:#fffdf8}
+  .test-tools-panel{
+    position:absolute;
+    right:0;
+    top:calc(100% + 8px);
+    z-index:20;
+    width:225px;
+    padding:9px;
+    border:1px solid rgba(139,94,42,.2);
+    border-radius:11px;
+    background:#fffdf8;
+    box-shadow:0 14px 34px rgba(80,54,22,.16);
+    display:grid;
+    gap:5px;
+  }
+  .test-tools-panel button,
+  .test-tools-panel a{
+    display:block;
+    width:100%;
+    padding:8px 10px;
+    border:0;
+    border-radius:7px;
+    background:transparent;
+    color:#5d4322;
+    font-family:var(--sans);
+    font-size:11.5px;
+    font-weight:600;
+    line-height:1.45;
+    text-align:left;
+    cursor:pointer;
+    text-decoration:none;
+    border-bottom:0;
+    white-space:normal;
+  }
+  .test-tools-panel button:hover,
+  .test-tools-panel a:hover{background:#f7efdf}
+  .test-tools-panel .danger{color:#a94a2f}
+  .skip-link{
+    position:absolute;
+    left:16px;
+    top:-80px;
+    z-index:200;
+    background:var(--teal-900);
+    color:#fff;
+    padding:12px 18px;
+    border-radius:0 0 10px 10px;
+    text-decoration:none;
+    font-size:14px;
+    transition:top .2s ease;
+  }
+  .skip-link:focus{top:0}
+  .page{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:1320px;
+    margin:0 auto;
+    padding:48px 44px 30px;
+    display:grid;
+    grid-template-columns:minmax(310px,.82fr) minmax(560px,1.18fr);
+    gap:58px;
+    align-items:start;
+  }
+
+  /* ---------- left hero ---------- */
+  .hero{
+    position:sticky;
+    top:46px;
+    padding:22px 4px 0;
+    min-width:0;
+  }
+  .hero-deco{
+    position:absolute;
+    top:-36px;
+    right:-38px;
+    z-index:-1;
+    font-family:var(--serif);
+    font-size:300px;
+    line-height:1;
+    color:rgba(20,101,93,.055);
+    user-select:none;
+    pointer-events:none;
+  }
+  .hero-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:34px;
+  }
+  .course-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    border:1px solid rgba(20,101,93,.17);
+    border-radius:999px;
+    background:rgba(255,253,248,.58);
+    color:var(--teal-700);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    backdrop-filter:blur(8px);
+  }
+  .course-tag .dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--coral);
+    box-shadow:0 0 0 3px rgba(217,119,87,.13);
+  }
+  .hero-seal{
+    flex:none;
+    width:46px;
+    height:46px;
+    display:grid;
+    place-items:center;
+    border:1.5px solid rgba(217,119,87,.72);
+    color:var(--coral);
+    font-family:var(--serif);
+    font-size:24px;
+    line-height:1;
+    border-radius:6px;
+    transform:rotate(-4deg);
+    opacity:.9;
+  }
+  .hero-eyebrow{
+    margin:0 0 16px;
+    color:var(--teal-700);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.22em;
+  }
+  .hero h1{
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(46px,5.1vw,70px);
+    line-height:1.12;
+    letter-spacing:-.04em;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .hero h1 .line{display:block}
+  .hero h1 .line-accent{
+    color:var(--teal-700);
+    position:relative;
+    width:max-content;
+    max-width:100%;
+  }
+  .hero h1 .line-accent::after{
+    content:"";
+    position:absolute;
+    left:2px;
+    right:2px;
+    bottom:3px;
+    height:9px;
+    background:rgba(217,119,87,.22);
+    border-radius:2px;
+    z-index:-1;
+    transform:skewX(-8deg);
+  }
+  .hero-intro{
+    margin:28px 0 0;
+    max-width:440px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    line-height:1.95;
+  }
+  .hero-intro strong{color:var(--ink);font-weight:600}
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:24px;
+  }
+  .hero-meta span{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(255,253,248,.66);
+    border:1px solid rgba(23,48,46,.09);
+    color:var(--ink-soft);
+    font-size:12px;
+    line-height:1;
+    white-space:nowrap;
+    backdrop-filter:blur(8px);
+  }
+  .hero-meta span::before{
+    content:"";
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--jade);
+  }
+  .hero-privacy{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    margin-top:24px;
+    color:var(--muted);
+    font-size:12.5px;
+    line-height:1.7;
+  }
+  .hero-privacy svg{
+    width:15px;
+    height:15px;
+    flex:none;
+    margin-top:2px;
+    color:var(--teal-700);
+  }
+  .hero-quote{
+    margin:34px 0 0;
+    padding:2px 0 2px 15px;
+    border-left:2px solid rgba(217,119,87,.5);
+    color:var(--muted);
+    font-family:var(--serif);
+    font-size:14px;
+    line-height:1.8;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- survey card ---------- */
+  .survey-shell{min-width:0}
+  .card{
+    position:relative;
+    min-width:0;
+    background:rgba(255,253,248,.94);
+    border:1px solid rgba(255,255,255,.78);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .card-top{
+    padding:26px 32px 0;
+    border-radius:var(--radius) var(--radius) 0 0;
+  }
+  .card-brand{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand-left{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-seal{
+    flex:none;
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:var(--teal-900);
+    color:#f4eee0;
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1;
+    box-shadow:0 5px 12px rgba(13,63,60,.18);
+  }
+  .brand-text{min-width:0}
+  .brand-text p{
+    margin:0;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.01em;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .brand-text span{
+    display:block;
+    margin-top:2px;
+    color:var(--muted);
+    font-size:10.5px;
+    letter-spacing:.14em;
+  }
+  .card-time{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--muted);
+    font-size:11.5px;
+    white-space:nowrap;
+  }
+  .card-time svg{width:13px;height:13px}
+  .progress-block{margin-top:19px}
+  .progress-label{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:8px;
+    color:var(--muted);
+    font-size:11.5px;
+  }
+  .progress-label strong{
+    color:var(--teal-700);
+    font-size:12px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .progress-track{
+    height:5px;
+    border-radius:999px;
+    background:rgba(20,101,93,.10);
+    overflow:hidden;
+  }
+  .progress-bar{
+    height:100%;
+    width:17%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,var(--teal-700),var(--teal-500) 58%,var(--jade));
+    transition:width .45s cubic-bezier(.22,1,.36,1);
+  }
+  .steps{
+    display:flex;
+    gap:3px;
+    margin-top:16px;
+    padding:0 0 13px;
+    border-bottom:1px solid var(--line-soft);
+    overflow-x:auto;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .steps::-webkit-scrollbar{display:none}
+  .step{
+    flex:1 1 0;
+    min-width:78px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 7px;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:var(--muted);
+    font-family:var(--sans);
+    font-size:11px;
+    text-align:left;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease;
+  }
+  .step:hover{background:rgba(20,101,93,.05);color:var(--ink-soft)}
+  .step-num{
+    flex:none;
+    width:21px;
+    height:21px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(23,48,46,.16);
+    border-radius:50%;
+    color:var(--muted);
+    font-family:var(--mono);
+    font-size:9.5px;
+    line-height:1;
+    transition:all .18s ease;
+  }
+  .step-label{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .step.is-active{
+    background:var(--jade-soft);
+    color:var(--teal-900);
+    font-weight:700;
+  }
+  .step.is-active .step-num{
+    background:var(--teal-900);
+    border-color:var(--teal-900);
+    color:#fff;
+  }
+  .step.is-done{color:var(--teal-700)}
+  .step.is-done .step-num{
+    border-color:rgba(20,101,93,.28);
+    background:rgba(139,196,180,.16);
+    color:var(--teal-700);
+  }
+  .step.is-locked{opacity:.5;cursor:not-allowed}
+  .step.is-locked:hover{background:transparent;color:var(--muted)}
+
+  .section-content{padding:25px 32px 30px}
+  .survey-section{animation:sectionIn .34s ease both}
+  @keyframes sectionIn{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .section-head{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    padding-bottom:7px;
+  }
+  .section-no{
+    flex:none;
+    margin-top:-3px;
+    color:var(--coral);
+    font-family:var(--serif);
+    font-size:42px;
+    line-height:1;
+    font-weight:700;
+    letter-spacing:-.05em;
+  }
+  .section-title-wrap{min-width:0}
+  .eyebrow{
+    margin:0;
+    color:var(--teal-700);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .section-head h2{
+    margin:4px 0 5px;
+    font-family:var(--serif);
+    font-size:25px;
+    line-height:1.35;
+    letter-spacing:-.02em;
+    font-weight:700;
+  }
+  .section-desc{
+    margin:0;
+    max-width:560px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.75;
+  }
+
+  .question{
+    padding:23px 0;
+    border-top:1px solid var(--line-soft);
+    scroll-margin-top:24px;
+  }
+  .question:first-of-type{border-top:0;padding-top:20px}
+  .q-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:13px}
+  .q-code{
+    flex:none;
+    min-width:32px;
+    margin-top:2px;
+    padding:3px 6px;
+    border-radius:5px;
+    background:var(--jade-soft);
+    color:var(--teal-700);
+    font-family:var(--mono);
+    font-size:10.5px;
+    line-height:1.35;
+    font-weight:700;
+    text-align:center;
+    letter-spacing:.01em;
+  }
+  .q-title-wrap{min-width:0;flex:1}
+  .q-title{
+    margin:0;
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.6;
+    font-weight:600;
+    letter-spacing:.005em;
+  }
+  .req{
+    display:inline-block;
+    margin-left:5px;
+    color:var(--coral);
+    font-size:12px;
+    font-weight:700;
+    vertical-align:1px;
+  }
+  .req-head{
+    flex:none;
+    margin-top:3px;
+    padding:1px 6px;
+    border:1px solid rgba(217,119,87,.28);
+    border-radius:99px;
+    color:var(--coral-deep);
+    font-size:10px;
+    font-weight:700;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  .optional{
+    display:inline-block;
+    margin-left:6px;
+    padding:1px 6px;
+    border-radius:99px;
+    background:rgba(23,48,46,.055);
+    color:var(--muted);
+    font-size:10px;
+    font-weight:600;
+    vertical-align:2px;
+  }
+  .q-hint{
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.65;
+  }
+  .pill{
+    display:inline-block;
+    margin-left:6px;
+    padding:1px 6px;
+    border-radius:99px;
+    background:rgba(217,119,87,.10);
+    color:#a85b3f;
+    font-size:10px;
+    font-weight:600;
+    vertical-align:2px;
+    white-space:nowrap;
+  }
+
+  /* options */
+  .option-grid{
+    display:grid;
+    gap:9px;
+  }
+  .cols-1{grid-template-columns:1fr}
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .option{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:48px;
+    padding:12px 13px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:rgba(255,255,255,.48);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.55;
+    cursor:pointer;
+    transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .option:hover{
+    border-color:rgba(20,101,93,.36);
+    background:rgba(231,243,237,.5);
+  }
+  .option:active{transform:scale(.995)}
+  .option:focus-within{
+    outline:2px solid rgba(42,139,125,.55);
+    outline-offset:2px;
+  }
+  .option.is-checked{
+    border-color:rgba(20,101,93,.68);
+    background:var(--jade-soft);
+    box-shadow:inset 0 0 0 1px rgba(20,101,93,.16);
+  }
+  .option input{
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+  }
+  .control{
+    flex:none;
+    width:18px;
+    height:18px;
+    border:1.5px solid rgba(23,48,46,.28);
+    background:#fff;
+    display:grid;
+    place-items:center;
+    transition:all .16s ease;
+  }
+  .control.radio{border-radius:50%}
+  .control.check{border-radius:4px}
+  .control.radio::after{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#fff;
+    transform:scale(0);
+    transition:transform .15s ease;
+  }
+  .control.check::after{
+    content:"";
+    width:9px;
+    height:5px;
+    margin-top:-2px;
+    border-left:2px solid #fff;
+    border-bottom:2px solid #fff;
+    transform:rotate(-45deg) scale(0);
+    transition:transform .15s ease;
+  }
+  .option input:checked + .control{
+    background:var(--teal-700);
+    border-color:var(--teal-700);
+  }
+  .option input:checked + .control.radio::after{transform:scale(1)}
+  .option input:checked + .control.check::after{transform:rotate(-45deg) scale(1)}
+  .option input:focus-visible + .control{
+    outline:2px solid rgba(42,139,125,.55);
+    outline-offset:2px;
+  }
+  .option-text{min-width:0}
+
+  /* matrix */
+  .scale-legend{
+    display:none;
+    flex-wrap:wrap;
+    gap:5px 12px;
+    margin:6px 0 12px;
+    padding:8px 10px;
+    border-radius:8px;
+    background:var(--paper-soft);
+    color:var(--muted);
+    font-size:10.5px;
+    line-height:1.5;
+  }
+  .scale-legend b{color:var(--teal-700);font-weight:700}
+  .matrix{
+    border:1px solid var(--line-soft);
+    border-radius:13px;
+    overflow:hidden;
+    background:rgba(255,255,255,.36);
+  }
+  .matrix-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) repeat(5,62px);
+    gap:3px;
+    align-items:end;
+    padding:10px 11px 8px;
+    background:rgba(247,242,231,.72);
+    border-bottom:1px solid var(--line-soft);
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.35;
+    text-align:center;
+  }
+  .matrix-head .head-label{text-align:left;padding-left:2px}
+  .matrix-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 330px;
+    align-items:center;
+    gap:12px;
+    padding:9px 11px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .matrix-row:last-child{border-bottom:0}
+  .matrix-label{
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+    min-width:0;
+    color:var(--ink);
+    font-size:13px;
+    line-height:1.55;
+  }
+  .row-code{
+    flex:none;
+    color:var(--teal-700);
+    font-family:var(--mono);
+    font-size:9.5px;
+    font-weight:700;
+    opacity:.85;
+  }
+  .scale{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
+  }
+  .scale-cell{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    height:34px;
+    border:1px solid transparent;
+    border-radius:7px;
+    cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .scale-cell:hover{background:rgba(139,196,180,.16)}
+  .scale-cell:focus-within{
+    outline:2px solid rgba(42,139,125,.55);
+    outline-offset:1px;
+  }
+  .scale-cell.is-checked{
+    background:var(--jade-soft);
+    border-color:rgba(20,101,93,.24);
+  }
+  .scale-cell input{
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+  }
+  .dot{
+    width:15px;
+    height:15px;
+    border:1.5px solid rgba(23,48,46,.25);
+    border-radius:50%;
+    background:#fff;
+    display:grid;
+    place-items:center;
+    transition:all .15s ease;
+  }
+  .dot::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#fff;
+    transform:scale(0);
+    transition:transform .15s ease;
+  }
+  .scale-cell input:checked + .dot{
+    background:var(--teal-700);
+    border-color:var(--teal-700);
+  }
+  .scale-cell input:checked + .dot::after{transform:scale(1)}
+  .scale-cell input:focus-visible + .dot{
+    outline:2px solid rgba(42,139,125,.55);
+    outline-offset:2px;
+  }
+  .scale-text,.scale-num{
+    display:none;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.2;
+    font-weight:600;
+  }
+  .scale-num{font-family:var(--mono);font-size:12px}
+  .scale-cell.is-checked .scale-text,
+  .scale-cell.is-checked .scale-num{color:var(--teal-800,#0d4f49)}
+  .row-value{
+    display:none;
+    grid-column:1/-1;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10.5px;
+    line-height:1.45;
+  }
+  .matrix-scale-text .matrix-row{grid-template-columns:minmax(0,1fr) 330px}
+  .matrix-scale-numeric .matrix-row{grid-template-columns:minmax(0,1fr) 310px}
+  .skip-option{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-top:11px;
+    padding:11px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--paper-soft);
+    color:var(--ink-soft);
+    font-size:12.5px;
+    line-height:1.55;
+    cursor:pointer;
+  }
+  .skip-option input{
+    flex:none;
+    width:16px;
+    height:16px;
+    margin:0;
+    accent-color:var(--teal-700);
+    cursor:pointer;
+  }
+  .inline-note{
+    margin:10px 0 0;
+    padding:9px 11px;
+    border-left:3px solid rgba(224,161,90,.7);
+    border-radius:0 8px 8px 0;
+    background:#fff7e9;
+    color:#7f5a34;
+    font-size:12px;
+    line-height:1.65;
+  }
+  .skipped-note{
+    margin:10px 0 0;
+    padding:10px 12px;
+    border-left:3px solid var(--jade);
+    border-radius:0 8px 8px 0;
+    background:var(--jade-soft);
+    color:var(--teal-700);
+    font-size:12px;
+    line-height:1.65;
+  }
+
+  /* textarea */
+  textarea{
+    display:block;
+    width:100%;
+    min-height:128px;
+    resize:vertical;
+    padding:13px 14px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:rgba(255,255,255,.55);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:14px;
+    line-height:1.8;
+    outline:none;
+    transition:border-color .16s ease,box-shadow .16s ease;
+  }
+  textarea:focus{
+    border-color:rgba(20,101,93,.55);
+    box-shadow:0 0 0 3px rgba(42,139,125,.12);
+  }
+  textarea::placeholder{color:#9aa7a2}
+  .other-wrap{margin-top:9px}
+  .other-input{
+    width:100%;
+    padding:12px 13px;
+    border:1px solid rgba(23,48,46,.14);
+    border-radius:10px;
+    background:rgba(255,255,255,.65);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:13.5px;
+    line-height:1.5;
+    outline:none;
+    transition:border-color .16s ease,box-shadow .16s ease;
+  }
+  .other-input:focus{border-color:rgba(20,101,93,.55);box-shadow:0 0 0 3px rgba(42,139,125,.12)}
+  .other-input::placeholder{color:#9aa7a2}
+  .char-count{
+    margin-top:6px;
+    color:var(--muted);
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-align:right;
+  }
+
+  /* errors */
+  .question.has-error .q-code{
+    background:#fbe7df;
+    color:var(--coral-deep);
+  }
+  .question.has-error .q-title{color:var(--coral-deep)}
+  .error-msg{
+    display:flex;
+    align-items:flex-start;
+    gap:6px;
+    margin:9px 0 0;
+    color:var(--coral-deep);
+    font-size:12px;
+    line-height:1.6;
+    font-weight:500;
+  }
+  .error-msg::before{
+    content:"!";
+    flex:none;
+    width:14px;
+    height:14px;
+    margin-top:1px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--coral-deep);
+    color:#fff;
+    font-family:var(--mono);
+    font-size:9px;
+    font-weight:700;
+  }
+
+  /* nav */
+  .form-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:18px 32px 23px;
+    border-top:1px solid var(--line-soft);
+    background:rgba(255,253,248,.92);
+    border-radius:0 0 var(--radius) var(--radius);
+    backdrop-filter:blur(10px);
+  }
+  .autosave-note{
+    flex:1;
+    color:var(--muted);
+    font-size:10.5px;
+    text-align:center;
+    letter-spacing:.02em;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:44px;
+    padding:11px 21px;
+    border:1px solid transparent;
+    border-radius:999px;
+    font-family:var(--sans);
+    font-size:13.5px;
+    line-height:1.2;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease,opacity .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid rgba(42,139,125,.6);outline-offset:3px}
+  .btn-primary{
+    background:var(--teal-900);
+    color:#fffdf5;
+    box-shadow:0 9px 22px rgba(13,63,60,.18);
+  }
+  .btn-primary:hover{background:var(--teal-700);box-shadow:0 11px 26px rgba(13,63,60,.22)}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--line);
+    color:var(--ink-soft);
+  }
+  .btn-ghost:hover{border-color:rgba(20,101,93,.35);color:var(--teal-700);background:rgba(231,243,237,.4)}
+  .btn-coral{
+    background:var(--coral);
+    color:#fff;
+    box-shadow:0 9px 22px rgba(217,119,87,.2);
+  }
+  .btn-coral:hover{background:#c96849}
+  .btn:disabled{opacity:.58;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn[hidden]{display:none}
+  #nextBtn{margin-left:auto}
+
+  /* toast */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    z-index:300;
+    max-width:min(92vw,520px);
+    padding:11px 17px;
+    border-radius:999px;
+    background:rgba(13,63,60,.96);
+    color:#fff;
+    font-size:12.5px;
+    line-height:1.55;
+    text-align:center;
+    box-shadow:0 12px 34px rgba(13,63,60,.25);
+    opacity:0;
+    transform:translate(-50%,14px);
+    pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* done */
+  .done{
+    padding:48px 34px 38px;
+    text-align:center;
+    max-width:650px;
+    margin:0 auto;
+  }
+  .done-mark{
+    width:70px;
+    height:70px;
+    margin:0 auto 18px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--jade-soft);
+    border:1px solid rgba(20,101,93,.18);
+    color:var(--teal-700);
+    font-size:28px;
+    font-weight:700;
+    box-shadow:0 0 0 8px rgba(139,196,180,.10);
+    animation:pop .45s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes pop{
+    from{transform:scale(.82);opacity:0}
+    to{transform:scale(1);opacity:1}
+  }
+  .done h2{
+    margin:7px 0 8px;
+    font-family:var(--serif);
+    font-size:29px;
+    line-height:1.35;
+    letter-spacing:-.02em;
+  }
+  .done .done-sub{
+    margin:0 auto;
+    max-width:480px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.85;
+  }
+  .done-summary{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:7px;
+    margin:22px 0 0;
+  }
+  .summary-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    max-width:100%;
+    padding:7px 11px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--paper-soft);
+    color:var(--ink-soft);
+    font-size:11px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .summary-chip b{color:var(--ink);font-weight:600}
+  .done-actions{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:9px;
+    margin-top:24px;
+  }
+  .submit-status{
+    margin:22px 0 0;
+    padding:13px 15px;
+    border-radius:11px;
+    background:var(--paper-soft);
+    color:var(--ink-soft);
+    font-size:12px;
+    line-height:1.75;
+    text-align:left;
+  }
+  .submit-status.is-ok{background:var(--jade-soft);color:var(--teal-700)}
+  .submit-status.is-error{background:#fff1ea;color:#8f3d25}
+  .submit-status strong{font-weight:700}
+
+  .site-footer{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 14px;
+    padding:16px 7px 0;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+  }
+  .site-footer a{
+    color:var(--teal-700);
+    text-decoration:none;
+    border-bottom:1px dotted rgba(20,101,93,.4);
+  }
+  .site-footer a:hover{border-bottom-style:solid}
+  .site-footer .sep{opacity:.45;margin:0 5px}
+
+  .sr-only{
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    padding:0!important;
+    margin:-1px!important;
+    overflow:hidden!important;
+    clip:rect(0,0,0,0)!important;
+    white-space:nowrap!important;
+    border:0!important;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1120px){
+    .page{
+      grid-template-columns:1fr;
+      max-width:850px;
+      gap:28px;
+      padding:30px 22px 26px;
+    }
+    .hero{position:static;padding:6px 6px 0}
+    .hero-deco{font-size:230px;top:-50px;right:-24px;opacity:.8}
+    .hero-head{margin-bottom:27px}
+    .hero h1{font-size:clamp(40px,7.2vw,58px)}
+    .hero-intro{max-width:660px;margin-top:22px}
+    .hero-quote{margin-top:25px}
+  }
+  @media (max-width:720px){
+    .test-banner{padding:8px 12px;font-size:10.5px;gap:6px}
+    .test-banner-actions{width:100%;justify-content:space-between}
+    .test-tools-panel{left:0;right:auto;width:210px}
+    .page{padding:18px 12px 14px;gap:16px}
+    .hero{padding:2px 6px 0}
+    .hero-head{margin-bottom:22px}
+    .hero-seal{width:39px;height:39px;font-size:20px}
+    .course-tag{font-size:10.5px;padding:6px 10px}
+    .hero-eyebrow{font-size:10.5px;margin-bottom:12px}
+    .hero h1{font-size:37px;line-height:1.16}
+    .hero-intro{font-size:13.5px;line-height:1.85;margin-top:19px}
+    .hero-meta{gap:6px;margin-top:17px}
+    .hero-meta span{font-size:10.5px;padding:7px 9px}
+    .hero-privacy{font-size:11.5px;margin-top:17px}
+    .hero-quote{display:none}
+    .hero-deco{font-size:180px;top:-35px;right:-36px;opacity:.65}
+    .card{border-radius:22px}
+    .card-top{padding:20px 18px 0;border-radius:22px 22px 0 0}
+    .brand-seal{width:32px;height:32px;font-size:17px;border-radius:8px}
+    .brand-text p{font-size:12.5px}
+    .brand-text span{font-size:9.5px;letter-spacing:.1em}
+    .card-time{display:none}
+    .progress-block{margin-top:15px}
+    .progress-label{font-size:10.5px;margin-bottom:7px}
+    .progress-label strong{font-size:11px}
+    .steps{margin-top:13px;padding-bottom:10px;gap:1px}
+    .step{
+      flex:0 0 auto;
+      min-width:63px;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:4px;
+      padding:6px 5px;
+      font-size:10px;
+    }
+    .step-num{width:19px;height:19px;font-size:9px}
+    .section-content{padding:20px 18px 88px}
+    .section-head{gap:11px;padding-bottom:4px}
+    .section-no{font-size:35px}
+    .section-head h2{font-size:21.5px;margin-top:3px}
+    .section-desc{font-size:12px;line-height:1.7}
+    .question{padding:20px 0;scroll-margin-top:12px}
+    .question:first-of-type{padding-top:17px}
+    .q-head{gap:9px;margin-bottom:11px}
+    .q-code{min-width:29px;font-size:9.5px;padding:3px 5px}
+    .q-title{font-size:15.5px;line-height:1.55}
+    .q-hint{font-size:11.5px}
+    .option-grid{gap:8px}
+    .cols-2{grid-template-columns:1fr}
+    .option{min-height:46px;padding:11px 12px;font-size:13.5px}
+    .control{width:17px;height:17px}
+    .matrix{border:0;background:transparent;overflow:visible;border-radius:0}
+    .matrix-head{display:none}
+    .matrix-question-text .scale-legend{display:none}
+    .scale-legend{display:flex;margin:4px 0 10px}
+    .matrix-row{
+      display:block;
+      padding:12px;
+      margin:9px 0;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--paper-soft);
+    }
+    .matrix-row:last-child{border-bottom:1px solid var(--line)}
+    .matrix-label{display:block;margin-bottom:9px;font-size:13px}
+    .row-code{display:inline-block;margin-right:5px}
+    .scale{gap:5px}
+    .scale-cell{
+      height:42px;
+      border:1px solid var(--line);
+      background:#fff;
+      flex-direction:column;
+      gap:1px;
+    }
+    .scale-cell.is-checked{background:var(--jade-soft);border-color:rgba(20,101,93,.4)}
+    .scale-cell:hover{background:rgba(231,243,237,.55)}
+    .dot{display:none}
+    .scale-text,.scale-num{display:block}
+    .scale-text{font-size:10px}
+    .scale-num{font-size:12px}
+    .row-value{display:block;margin-top:6px;font-size:10px}
+    .skip-option{font-size:12px;padding:10px 11px}
+    .inline-note,.skipped-note{font-size:11.5px}
+    textarea{min-height:120px;font-size:14px}
+    .form-nav{
+      position:sticky;
+      bottom:0;
+      z-index:30;
+      margin:0;
+      padding:11px 18px calc(11px + env(safe-area-inset-bottom));
+      border-radius:0 0 22px 22px;
+      box-shadow:0 -8px 26px rgba(23,48,46,.055);
+    }
+    .autosave-note{display:none}
+    .btn{min-height:43px;padding:10px 17px;font-size:13px}
+    .done{padding:38px 19px 31px}
+    .done h2{font-size:24px}
+    .done-mark{width:60px;height:60px;font-size:24px;margin-bottom:15px}
+    .done-summary{gap:5px}
+    .summary-chip{font-size:10px;padding:6px 9px}
+    .done-actions{gap:7px}
+    .submit-status{font-size:11.5px;padding:11px 12px}
+    .site-footer{padding:13px 5px 0;font-size:10.5px}
+    .toast{bottom:84px;font-size:11.5px;padding:10px 14px}
+  }
+  @media (max-width:380px){
+    .hero h1{font-size:33px}
+    .hero-meta span{font-size:10px;padding:6px 8px}
+    .section-head h2{font-size:20px}
+    .step{min-width:58px}
+    .option{font-size:13px}
+    .btn{padding:10px 14px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="test-banner">
+  <div><strong>测试模式</strong> 本次提交会保存用于验证，但不会计入正式样本。</div>
+  <div class="test-banner-actions">
+    <details class="test-tools">
+      <summary>测试工具</summary>
+      <div class="test-tools-panel">
+        <button type="button" id="randomFillBtn">随机填完，直接到提交页</button>
+        <button type="button" id="demoDataBtn">生成 20 份演示数据</button>
+        <a href="admin.html?test=1" target="_blank" rel="noopener">查看测试统计</a>
+        <button type="button" class="danger" id="clearTestBtn">清空测试数据</button>
+      </div>
+    </details>
+    <a href="index.html">返回正式版</a>
+  </div>
+</div>
+<a class="skip-link" href="#surveyCard">跳到问卷</a>
+
+<div class="page">
+  <aside class="hero" aria-label="问卷介绍">
+    <div class="hero-deco" aria-hidden="true">粤</div>
+    <div class="hero-head">
+      <span class="course-tag"><span class="dot" aria-hidden="true"></span>《社会调查方法》课程调查</span>
+      <span class="hero-seal" aria-hidden="true">粵</span>
+    </div>
+    <p class="hero-eyebrow">广州 · 高校学生 · 粤语</p>
+    <h1>
+      <span class="line">粤语使用的</span>
+      <span class="line line-accent">场景、动机</span>
+      <span class="line">与地方认同</span>
+    </h1>
+    <p class="hero-intro">
+      同学，你好！我们是<strong>《社会调查方法》课程调查小组</strong>，想了解广州高校学生使用粤语的情况。问卷不记名，答案没有对错，数据只用于课程研究，约需 3 分钟。感谢你的帮助！
+    </p>
+    <div class="hero-meta" aria-label="问卷信息">
+      <span>匿名填写</span>
+      <span>约 3 分钟</span>
+      <span>6 个部分</span>
+    </div>
+    <div class="hero-privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>不收集姓名、学号和联系方式，请放心按真实情况作答。</span>
+    </div>
+    <p class="hero-quote">“听懂一座城，从一句粤语开始。”</p>
+  </aside>
+
+  <main class="survey-shell" id="surveyCard">
+    <div class="card" id="card">
+      <div class="card-top">
+        <div class="card-brand">
+          <div class="brand-left">
+            <span class="brand-seal" aria-hidden="true">粤</span>
+            <div class="brand-text">
+              <p>广州大学生粤语使用调查</p>
+              <span>场景 · 动机 · 地方认同</span>
+            </div>
+          </div>
+          <span class="card-time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.8"/></svg>
+            约 3 分钟
+          </span>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label">
+            <span id="partLabel">第 1 部分，共 6 部分</span>
+            <strong id="progressPct">17%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" aria-label="问卷完成进度">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+        <nav class="steps" id="steps" aria-label="问卷部分"></nav>
+      </div>
+
+      <form id="surveyForm" novalidate autocomplete="off">
+        <div class="section-content" id="sections"></div>
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="prevBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            上一部分
+          </button>
+          <span class="autosave-note">进度自动保存在本机</span>
+          <button type="button" class="btn btn-primary" id="nextBtn">
+            下一部分
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <div class="done" id="doneView" hidden>
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <p class="eyebrow">问卷完成</p>
+        <h2 id="doneTitle">多谢你，帮咗我哋一个大忙。</h2>
+        <p class="done-sub" id="doneSub">你的作答已经记录。每一份认真回答，都会让这份课程调查更接近真实。</p>
+        <div class="done-summary" id="doneSummary"></div>
+        <div class="submit-status" id="submitStatus"></div>
+        <div class="done-actions">
+          <button type="button" class="btn btn-primary" id="downloadBtn">下载我的作答</button>
+          <button type="button" class="btn btn-ghost" id="copyBtn">复制作答文本</button>
+          <button type="button" class="btn btn-ghost" id="retryBtn" hidden>重试提交</button>
+          <button type="button" class="btn btn-coral" id="againBtn">再填一份</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span>《社会调查方法》课程调查小组 <span class="sep">·</span> 2026 年 12 月</span>
+      <span><a href="admin.html?test=1">测试统计</a><span class="sep">·</span><a href="#top" id="backTop">回到顶部</a></span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="max-width:720px;margin:24px auto;padding:18px 20px;border:1px solid #d97757;border-radius:12px;background:#fff7f2;color:#7a3a24;font-family:sans-serif;line-height:1.8">
+    这份问卷需要浏览器启用 JavaScript 才能填写。请换用 Chrome、Edge、Safari 或微信内置浏览器打开。
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     调查员配置区
+     ------------------------------------------------------------
+     mode:
+       'local'    —— 默认。纯静态，作答只保存在填写者本机，可下载 JSON。
+       'feishu'   —— 提交到飞书群机器人（国内直连，需填 feishuWebhook）。
+       'endpoint' —— 提交到自己的接口（POST JSON，需填 endpoint）。
+     修改后重新部署即可，不需要安装任何依赖。
+     ============================================================ */
+  const CONFIG = {
+    surveyVersion: '2026-12-02-test',
+    storageVersion: 1,
+    mode: 'local', // 测试版固定本机保存，不会发到正式收集端
+    feishuWebhook: '',
+    endpoint: '',
+    requestTimeoutMs: 12000
+  };
+
+  const DRAFT_KEY = 'gz-yue-survey-test-draft-v1';
+  const SUBMISSIONS_KEY = 'gz-yue-survey-test-submissions-v1';
+  const LAST_KEY = 'gz-yue-survey-test-last-v1';
+
+  const AGREE_SCALE = ['完全不符合', '比较不符合', '一般', '比较符合', '完全符合'];
+  const FREQ_SCALE = ['从不', '很少', '有时', '经常', '总是'];
+  const MEDIA_SCALE = ['从不', '很少', '有时', '经常', '几乎每天'];
+
+  const SECTIONS = [
+    {
+      id: 'basic',
+      nav: '基本情况',
+      no: '01',
+      eyebrow: '基本情况',
+      title: '先从你的基本情况开始',
+      desc: '这几道题帮助我们了解不同背景的同学。所有信息只用于整体分组统计，不会单独识别个人。',
+      questions: [
+        {
+          id: 'A1', code: 'A1', short: '年级', type: 'single', required: true, cols: 2,
+          title: '你的年级',
+          options: ['大一', '大二', '大三', '大四', '研究生及以上']
+        },
+        {
+          id: 'A2', code: 'A2', short: '主要成长地区', type: 'single', required: true, cols: 1,
+          title: '你的主要成长地区',
+          hint: '指你成长时间最长、最熟悉的地方，不一定是户籍所在地。',
+          options: [
+            '广州市',
+            '广东省内其他粤语地区（佛山、东莞、中山、珠海、江门、肇庆、清远等）',
+            '广东省内非粤语地区（潮汕、客家等地区）',
+            '广东省外的中国大陆地区',
+            '香港、澳门或台湾地区',
+            '其他国家或地区'
+          ]
+        },
+        {
+          id: 'A3', code: 'A3', short: '在广州生活时间', type: 'single', required: true, cols: 2,
+          title: '你在广州累计生活的时间',
+          options: ['不满 1 年', '1—2 年', '2—3 年', '3 年以上', '从小在广州长大']
+        },
+        {
+          id: 'A4', code: 'A4', short: '家庭日常语言', type: 'multi', required: true, cols: 2,
+          title: '你家里日常主要说哪些话',
+          hint: '可多选，按家里最常出现的语言来选。',
+          options: ['粤语', '普通话', '潮汕话', '客家话', '其他方言', '其他语言']
+        }
+      ]
+    },
+    {
+      id: 'level',
+      nav: '粤语水平',
+      no: '02',
+      eyebrow: '粤语水平',
+      title: '你的粤语，大概在什么位置？',
+      desc: '没有对错，按你真实的听和说感受选择即可。',
+      questions: [
+        {
+          id: 'B1', code: 'B1', short: '粤语水平', type: 'single', required: true, cols: 1,
+          title: '你的粤语水平（听和说综合起来）',
+          options: ['完全不懂', '能听懂一些，但基本不会说', '能进行简单交流', '能比较流利地交流', '能流利交流']
+        },
+        {
+          id: 'B2', code: 'B2', short: '说粤语的经历', type: 'matrix', required: true,
+          scaleType: 'text', scale: FREQ_SCALE, headLabel: '经历',
+          title: '在广州尝试说粤语时，你有过以下哪些经历？',
+          hint: '请为每一行选择频率。若你从未尝试用粤语交流，请勾选下方选项跳过。',
+          rows: [
+            { key: 'help', label: '他人主动帮助我学习粤语' },
+            { key: 'correct', label: '他人纠正我的粤语发音' },
+            { key: 'encourage', label: '他人鼓励我使用粤语' },
+            { key: 'mock', label: '因粤语表达不熟练而受到嘲笑' }
+          ],
+          skip: { id: 'B2_skip', label: '我从未尝试用粤语交流，本题不适用' }
+        }
+      ]
+    },
+    {
+      id: 'scene',
+      nav: '使用场景',
+      no: '03',
+      eyebrow: '使用场景',
+      title: '最近一个学期，你在哪些场合说粤语？',
+      desc: '不用精确计算，凭整体印象作答。这里问的是“使用粤语”，包括听和说。',
+      questions: [
+        {
+          id: 'C1', code: 'C1', short: '主动说粤语频率', type: 'single', required: true, cols: 2,
+          title: '最近一个学期，在广州日常生活中，你主动说粤语的频率如何？',
+          options: ['从未使用', '不到每周 1 次', '每周 1—2 天', '每周 3—5 天', '每周 6—7 天']
+        },
+        {
+          id: 'C2', code: 'C2', short: '分场景使用频率', type: 'matrix', required: true,
+          scaleType: 'text', scale: FREQ_SCALE, headLabel: '场景',
+          title: '请回想最近一个学期，在下列场合你使用粤语的频率。',
+          hint: '每行只选一个；包括听粤语和说粤语。',
+          rows: [
+            { key: 'family', label: '与家人、亲戚交谈' },
+            { key: 'roommate', label: '与室友、同学日常相处' },
+            { key: 'outside', label: '校外吃饭、购物、办事' },
+            { key: 'work', label: '兼职、实习的工作场合' },
+            { key: 'friends', label: '和本地朋友聚会、娱乐' },
+            { key: 'media', label: '看粤语影视、听粤语歌或刷短视频' }
+          ]
+        },
+        {
+          id: 'C3', code: 'C3', short: '主动接触粤语内容', type: 'single', required: true, cols: 2,
+          title: '过去一个月，你主动观看粤语影视、收听粤语歌曲或浏览粤语视频的频率如何？',
+          hint: '指你主动打开、搜索或点开这类内容，不包括算法随机推到你面前的视频。',
+          options: MEDIA_SCALE
+        }
+      ]
+    },
+    {
+      id: 'reason',
+      nav: '使用原因',
+      no: '04',
+      eyebrow: '使用原因',
+      title: '你为什么说粤语？',
+      desc: '这些说法没有好坏之分，请选择最接近你情况的一项。',
+      questions: [
+        {
+          id: 'D', code: 'D', short: '使用粤语的原因', type: 'matrix', required: true,
+          scaleType: 'numeric', scale: AGREE_SCALE, headLabel: '原因',
+          title: '请判断每句话与你自己的情况是否相符。',
+          hint: '1 = 完全不符合，5 = 完全符合。',
+          rows: [
+            { key: 'D1', code: 'D1', label: '为了方便在广州购物、办事等日常活动' },
+            { key: 'D2', code: 'D2', label: '为了将来在广东就业或开展工作' },
+            { key: 'D3', code: 'D3', label: '为了更方便地与说粤语的朋友、同学交流' },
+            { key: 'D4', code: 'D4', label: '为了更好地与广州居民建立联系' },
+            { key: 'D5', code: 'D5', label: '因为我喜欢粤语及其相关文化' },
+            { key: 'D6', code: 'D6', label: '因为粤语让我感到亲切' },
+            { key: 'D7', code: 'D7', label: '因为粤语是我从小习惯使用的语言' },
+            { key: 'D8', code: 'D8', label: '因为周围的人经常使用粤语' }
+          ]
+        },
+        {
+          id: 'D9', code: 'D9', short: '使用粤语的限制', type: 'multi', required: true, cols: 1,
+          title: '以下哪些因素限制了你在广州日常生活中使用粤语？',
+          hint: '可多选；若选“其他”，请补充具体内容。',
+          options: [
+            '粤语听力或口语水平有限',
+            '担心发音不准确或表达错误',
+            '缺少使用粤语的朋友或交往对象',
+            '周围的人主要使用普通话',
+            '即使不说粤语，也能满足日常交流需求',
+            '缺少学习粤语的时间或机会',
+            '对学习或使用粤语的兴趣不大',
+            '目前没有明显的使用障碍',
+            '其他'
+          ],
+          exclusive: ['目前没有明显的使用障碍'],
+          other: { value: '其他', key: 'D9_other', placeholder: '请填写具体因素，例如：怕被人笑、没有练习机会……' }
+        }
+      ]
+    },
+    {
+      id: 'life',
+      nav: '生活感受',
+      no: '05',
+      eyebrow: '生活感受',
+      title: '在广州生活，你感觉如何？',
+      desc: '请判断以下表述与你的情况是否相符。',
+      questions: [
+        {
+          id: 'E', code: 'E', short: '在广州的生活感受', type: 'matrix', required: true,
+          scaleType: 'numeric', scale: AGREE_SCALE, headLabel: '陈述',
+          title: '请判断以下表述与你的情况是否相符。',
+          hint: '1 = 完全不符合，5 = 完全符合。',
+          rows: [
+            { key: 'E1', code: 'E1', label: '我喜欢广州这座城市' },
+            { key: 'E2', code: 'E2', label: '我对广州有归属感' },
+            { key: 'E3', code: 'E3', label: '我对广州有一定的情感依赖' },
+            { key: 'E4', code: 'E4', label: '广州是对我具有个人意义的地方' },
+            { key: 'E5', code: 'E5', label: '在广州，我常常感到孤单' }
+          ]
+        },
+        {
+          id: 'E6', code: 'E6', short: '本地朋友占比', type: 'single', required: true, cols: 1,
+          title: '你的朋友中，广州本地人大约占',
+          options: ['0（没有）', '1%—25%', '26%—50%', '51%—75%', '76%—100%（几乎都是）']
+        }
+      ]
+    },
+    {
+      id: 'open',
+      nav: '开放问题',
+      no: '06',
+      eyebrow: '开放问题',
+      title: '最后，想听听你的故事。',
+      desc: '选答。你的具体经历，会比数字更能说明粤语在这座城市里的位置。',
+      questions: [
+        {
+          id: 'F1', code: 'F1', short: '一次粤语经历', type: 'textarea', required: false,
+          title: '请回忆一次你在广州使用或接触粤语的经历。',
+          hint: '你当时在什么地方、与什么人交流？这次经历给你留下了怎样的感受？（选答）',
+          placeholder: '例如：有一次在菜市场，我用不太熟练的粤语问价，阿姨放慢语速教我怎么说……',
+          maxlength: 500
+        }
+      ]
+    }
+  ];
+
+  const app = {
+    answers: {},
+    current: 0,
+    maxVisited: 0,
+    startedAt: new Date().toISOString(),
+    id: makeId(),
+    submitted: false,
+    lastPayload: null,
+    autoB2Note: false
+  };
+
+  let toastTimer = null;
+  let saveTimer = null;
+  let submitting = false;
+
+  /* ---------- utils ---------- */
+  function makeId() {
+    const rand = Math.random().toString(36).slice(2, 7);
+    return 'YUE-' + Date.now().toString(36).toUpperCase() + '-' + rand.toUpperCase();
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveDraft, 180);
+  }
+  function formatDuration(seconds) {
+    const s = Math.max(1, Math.round(seconds));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    if (m <= 0) return r + ' 秒';
+    return m + ' 分 ' + (r < 10 ? '0' + r : r) + ' 秒';
+  }
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleString('zh-CN', { hour12: false });
+    } catch (e) { return iso; }
+  }
+  function shortRegion(value) {
+    if (!value) return '';
+    if (value.indexOf('广州市') === 0) return '广州';
+    if (value.indexOf('其他粤语地区') !== -1) return '粤语地区';
+    if (value.indexOf('非粤语地区') !== -1) return '非粤语地区';
+    if (value.indexOf('中国大陆') !== -1) return '广东省外';
+    if (value.indexOf('香港') !== -1) return '港澳台';
+    if (value.indexOf('其他国家') !== -1) return '境外';
+    return value;
+  }
+  function isReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function toast(message) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+  function findQuestion(qid) {
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const q = SECTIONS[i].questions.find(function (x) { return x.id === qid; });
+      if (q) return { section: SECTIONS[i], sectionIndex: i, question: q };
+    }
+    return null;
+  }
+  function optionLabel(q, value) {
+    if (q.type === 'matrix') {
+      const row = q.rows.find(function (r) { return r.key === value; });
+      return row ? row.label : value;
+    }
+    return value;
+  }
+
+  /* ---------- state loading / saving ---------- */
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return false;
+      const d = JSON.parse(raw);
+      if (!d || d.version !== CONFIG.storageVersion || !d.answers) return false;
+      app.answers = d.answers || {};
+      app.current = Math.min(Math.max(Number(d.current) || 0, 0), SECTIONS.length - 1);
+      app.maxVisited = Math.min(Math.max(Number(d.maxVisited) || 0, 0), SECTIONS.length - 1);
+      app.startedAt = d.startedAt || app.startedAt;
+      app.id = d.id || app.id;
+      return true;
+    } catch (e) { return false; }
+  }
+  function saveDraft() {
+    if (app.submitted) return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        version: CONFIG.storageVersion,
+        id: app.id,
+        answers: app.answers,
+        current: app.current,
+        maxVisited: app.maxVisited,
+        startedAt: app.startedAt,
+        updatedAt: new Date().toISOString()
+      }));
+    } catch (e) {}
+  }
+  function readSubmissions() {
+    try {
+      const list = JSON.parse(localStorage.getItem(SUBMISSIONS_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function storeSubmission(payload) {
+    try {
+      const list = readSubmissions();
+      if (!list.some(function (x) { return x.id === payload.id; })) list.push(payload);
+      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
+      localStorage.setItem(LAST_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  /* ---------- rendering ---------- */
+  function renderAll() {
+    renderSteps();
+    renderSections();
+    syncFormFromState();
+    renderChrome();
+  }
+
+  function renderSteps() {
+    const nav = $('#steps');
+    nav.innerHTML = SECTIONS.map(function (s, i) {
+      return '<button type="button" class="step" data-step="' + i + '" aria-label="第 ' + (i + 1) + ' 部分：' + escapeHtml(s.nav) + '">' +
+        '<span class="step-num" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="step-label">' + escapeHtml(s.nav) + '</span>' +
+      '</button>';
+    }).join('');
+    nav.onclick = function (ev) {
+      const btn = ev.target.closest('[data-step]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-step'));
+      if (idx > app.maxVisited) {
+        toast('先完成当前部分，就可以继续啦。');
+        return;
+      }
+      if (idx > app.current && !isSectionComplete(app.current, true)) {
+        toast('当前部分还有题目没完成，先补完再往后吧。');
+        return;
+      }
+      goToSection(idx, true);
+    };
+  }
+
+  function renderSections() {
+    const wrap = $('#sections');
+    wrap.innerHTML = SECTIONS.map(function (section, si) {
+      return '<section class="survey-section" id="section-' + section.id + '" data-section="' + si + '" aria-labelledby="section-title-' + section.id + '"' + (si === 0 ? '' : ' hidden') + '>' +
+        '<div class="section-head">' +
+          '<span class="section-no" aria-hidden="true">' + section.no + '</span>' +
+          '<div class="section-title-wrap">' +
+            '<p class="eyebrow">' + escapeHtml(section.eyebrow) + '</p>' +
+            '<h2 id="section-title-' + section.id + '">' + escapeHtml(section.title) + '</h2>' +
+            '<p class="section-desc">' + escapeHtml(section.desc) + '</p>' +
+          '</div>' +
+        '</div>' +
+        section.questions.map(function (q) { return renderQuestion(q); }).join('') +
+      '</section>';
+    }).join('');
+  }
+
+  function renderQuestion(q) {
+    if (q.type === 'single' || q.type === 'multi') return renderChoiceQuestion(q);
+    if (q.type === 'matrix') return renderMatrixQuestion(q);
+    if (q.type === 'textarea') return renderTextarea(q);
+    return '';
+  }
+
+  function renderChoiceQuestion(q) {
+    const isMulti = q.type === 'multi';
+    const required = q.required !== false;
+    const hint = q.hint ? '<p class="q-hint">' + escapeHtml(q.hint) + '</p>' : '';
+    const pill = isMulti ? '<span class="pill">可多选</span>' : '';
+    return '<div class="question" data-qid="' + q.id + '" data-type="' + q.type + '">' +
+      '<div class="q-head">' +
+        '<span class="q-code">' + escapeHtml(q.code) + '</span>' +
+        '<div class="q-title-wrap">' +
+          '<h3 class="q-title" id="q-' + q.id + '-title">' + escapeHtml(q.title) +
+            (required ? '<span class="req" aria-hidden="true">*</span><span class="sr-only">必填</span>' : '<span class="optional">选答</span>') +
+            pill +
+          '</h3>' + hint +
+        '</div>' +
+      '</div>' +
+      '<div class="option-grid cols-' + (q.cols || 1) + '" role="' + (isMulti ? 'group' : 'radiogroup') + '" aria-labelledby="q-' + q.id + '-title" data-group="' + q.id + '">' +
+        q.options.map(function (opt) {
+          const checked = isMulti
+            ? Array.isArray(app.answers[q.id]) && app.answers[q.id].indexOf(opt) !== -1
+            : app.answers[q.id] === opt;
+          return '<label class="option' + (checked ? ' is-checked' : '') + '">' +
+            '<input type="' + (isMulti ? 'checkbox' : 'radio') + '" name="' + q.id + '" value="' + escapeHtml(opt) + '" data-qid="' + q.id + '"' + (checked ? ' checked' : '') + '>' +
+            '<span class="control ' + (isMulti ? 'check' : 'radio') + '" aria-hidden="true"></span>' +
+            '<span class="option-text">' + escapeHtml(opt) + '</span>' +
+          '</label>';
+        }).join('') +
+      '</div>' +
+      (q.other ? renderOtherInput(q) : '') +
+      '<p class="error-msg" id="err-' + q.id + '" hidden></p>' +
+    '</div>';
+  }
+
+  function renderOtherInput(q) {
+    const checked = Array.isArray(app.answers[q.id]) && app.answers[q.id].indexOf(q.other.value) !== -1;
+    return '<div class="other-wrap" id="other-wrap-' + q.id + '"' + (checked ? '' : ' hidden') + '>' +
+      '<label class="sr-only" for="' + q.other.key + '">其他具体内容</label>' +
+      '<input class="other-input" id="' + q.other.key + '" name="' + q.other.key + '" type="text" data-qid="' + q.id + '" data-other-for="' + q.id + '" maxlength="120" placeholder="' + escapeHtml(q.other.placeholder) + '" value="' + escapeHtml(app.answers[q.other.key] || '') + '">' +
+    '</div>';
+  }
+
+  function renderMatrixQuestion(q) {
+    const required = q.required !== false;
+    const hint = q.hint ? '<p class="q-hint">' + escapeHtml(q.hint) + '</p>' : '';
+    const legend = q.scaleType === 'numeric'
+      ? '<div class="scale-legend" aria-hidden="true">' + q.scale.map(function (s, i) { return '<span><b>' + (i + 1) + '</b> ' + escapeHtml(s) + '</span>'; }).join('') + '</div>'
+      : '<div class="scale-legend" aria-hidden="true">' + q.scale.map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join('') + '</div>';
+    return '<div class="question matrix-question matrix-question-' + q.scaleType + '" data-qid="' + q.id + '" data-type="matrix">' +
+      '<div class="q-head">' +
+        '<span class="q-code">' + escapeHtml(q.code) + '</span>' +
+        '<div class="q-title-wrap">' +
+          '<h3 class="q-title" id="q-' + q.id + '-title">' + escapeHtml(q.title) + '</h3>' + hint +
+        '</div>' +
+        (required ? '<span class="req-head">必填</span>' : '<span class="optional">选答</span>') +
+      '</div>' +
+      legend +
+      '<div class="matrix matrix-scale-' + q.scaleType + '" id="matrix-' + q.id + '" role="group" aria-labelledby="q-' + q.id + '-title">' +
+        '<div class="matrix-head" aria-hidden="true">' +
+          '<span class="head-label">' + escapeHtml(q.headLabel || '') + '</span>' +
+          q.scale.map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join('') +
+        '</div>' +
+        q.rows.map(function (row) {
+          const value = app.answers[q.id] && app.answers[q.id][row.key];
+          const chosen = value ? q.scale[value - 1] : '';
+          return '<div class="matrix-row" data-row="' + row.key + '">' +
+            '<div class="matrix-label">' + (row.code ? '<span class="row-code">' + escapeHtml(row.code) + '</span>' : '') + '<span>' + escapeHtml(row.label) + '</span></div>' +
+            '<div class="scale" role="radiogroup" aria-label="' + escapeHtml(row.label) + '">' +
+              q.scale.map(function (s, i) {
+                const checked = String(value) === String(i + 1);
+                return '<label class="scale-cell' + (checked ? ' is-checked' : '') + '" title="' + escapeHtml(s) + '">' +
+                  '<input type="radio" name="' + q.id + '.' + row.key + '" value="' + (i + 1) + '" data-qid="' + q.id + '" data-row="' + row.key + '" aria-label="' + escapeHtml(row.label + '：' + s) + '"' + (checked ? ' checked' : '') + '>' +
+                  (q.scaleType === 'numeric'
+                    ? '<span class="dot" aria-hidden="true"></span><span class="scale-num" aria-hidden="true">' + (i + 1) + '</span>'
+                    : '<span class="dot" aria-hidden="true"></span><span class="scale-text" aria-hidden="true">' + escapeHtml(s) + '</span>') +
+                '</label>';
+              }).join('') +
+            '</div>' +
+            '<span class="row-value" data-row-value="' + row.key + '">' + (chosen ? value + ' · ' + escapeHtml(chosen) : '未选择') + '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      (q.skip ? '<label class="skip-option"><input type="checkbox" id="' + q.skip.id + '" data-qid="' + q.id + '" data-skip="1"' + (app.answers[q.skip.id] ? ' checked' : '') + '> ' + escapeHtml(q.skip.label) + '</label>' : '') +
+      (q.note ? '<p class="inline-note">' + escapeHtml(q.note) + '</p>' : '') +
+      (q.id === 'B2' ? '<p class="inline-note" id="b2LevelNote" hidden>你选择了“完全不懂”，本题可不填；如果愿意，也可以按实际经历作答。</p><p class="skipped-note" id="b2SkippedNote" hidden>已跳过 B2：你表示从未尝试用粤语交流。</p>' : '') +
+      '<p class="error-msg" id="err-' + q.id + '" hidden></p>' +
+    '</div>';
+  }
+
+  function renderTextarea(q) {
+    const required = q.required !== false;
+    return '<div class="question" data-qid="' + q.id + '" data-type="textarea">' +
+      '<div class="q-head">' +
+        '<span class="q-code">' + escapeHtml(q.code) + '</span>' +
+        '<div class="q-title-wrap">' +
+          '<h3 class="q-title" id="q-' + q.id + '-title">' + escapeHtml(q.title) +
+            (required ? '<span class="req" aria-hidden="true">*</span><span class="sr-only">必填</span>' : '<span class="optional">选答</span>') +
+          '</h3>' +
+          (q.hint ? '<p class="q-hint">' + escapeHtml(q.hint) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      '<label class="sr-only" for="' + q.id + '">' + escapeHtml(q.title) + '</label>' +
+      '<textarea id="' + q.id + '" name="' + q.id + '" data-qid="' + q.id + '" maxlength="' + (q.maxlength || 500) + '" rows="5" placeholder="' + escapeHtml(q.placeholder || '') + '">' + escapeHtml(app.answers[q.id] || '') + '</textarea>' +
+      '<div class="char-count"><span id="' + q.id + 'Count">' + String(app.answers[q.id] || '').length + '</span>/' + (q.maxlength || 500) + '</div>' +
+      '<p class="error-msg" id="err-' + q.id + '" hidden></p>' +
+    '</div>';
+  }
+
+  function syncFormFromState() {
+    // Reflect restored answers for custom controls that need classes/notes.
+    $$('.option input').forEach(function (input) {
+      const label = input.closest('.option');
+      if (label) label.classList.toggle('is-checked', input.checked);
+    });
+    $$('.scale input').forEach(function (input) {
+      const cell = input.closest('.scale-cell');
+      if (cell) cell.classList.toggle('is-checked', input.checked);
+    });
+    $$('.matrix-row').forEach(function (row) {
+      const qid = row.closest('.question').getAttribute('data-qid');
+      const key = row.getAttribute('data-row');
+      const q = findQuestion(qid);
+      if (!q) return;
+      const value = app.answers[qid] && app.answers[qid][key];
+      const out = row.querySelector('.row-value');
+      if (out) out.textContent = value ? value + ' · ' + q.question.scale[value - 1] : '未选择';
+    });
+    applyB2State();
+    applyD9State();
+  }
+
+  /* ---------- chrome ---------- */
+  function renderChrome() {
+    const total = SECTIONS.length;
+    const pct = app.submitted ? 100 : Math.round(((app.current + 1) / total) * 100);
+    $('#partLabel').textContent = app.submitted ? '已完成' : '第 ' + (app.current + 1) + ' 部分，共 ' + total + ' 部分';
+    $('#progressPct').textContent = pct + '%';
+    $('#progressBar').style.width = pct + '%';
+    const track = $('.progress-track');
+    if (track) track.setAttribute('aria-valuenow', String(pct));
+
+    const activeStep = app.submitted ? total - 1 : app.current;
+    $$('.step').forEach(function (btn) {
+      const i = Number(btn.getAttribute('data-step'));
+      btn.classList.toggle('is-active', i === activeStep);
+      btn.classList.toggle('is-done', i < activeStep && isSectionComplete(i, true));
+      btn.classList.toggle('is-locked', i > app.maxVisited && !app.submitted);
+      if (i === activeStep) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+    });
+    const nav = $('#steps');
+    const activeTab = nav && nav.querySelector('.step.is-active');
+    if (nav && activeTab && nav.scrollWidth > nav.clientWidth + 2) {
+      const left = Math.max(0, activeTab.offsetLeft - 12);
+      if (Math.abs(nav.scrollLeft - left) > 4) {
+        try { nav.scrollTo({ left: left, behavior: isReducedMotion() ? 'auto' : 'smooth' }); }
+        catch (e) { nav.scrollLeft = left; }
+      }
+    }
+
+    $$('.survey-section').forEach(function (sec) {
+      const i = Number(sec.getAttribute('data-section'));
+      sec.hidden = i !== app.current;
+    });
+
+    const prev = $('#prevBtn');
+    const next = $('#nextBtn');
+    prev.hidden = app.current === 0;
+    next.innerHTML = app.current === total - 1
+      ? '提交问卷 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>'
+      : '下一部分 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    next.disabled = submitting;
+    prev.disabled = submitting;
+  }
+
+  /* ---------- interactions ---------- */
+  function handleChange(ev) {
+    const target = ev.target;
+    if (!target || !target.matches('input, textarea')) return;
+    const qid = target.getAttribute('data-qid');
+    if (!qid) return;
+
+    if (target.type === 'checkbox' && target.getAttribute('data-skip')) {
+      const skip = target.checked;
+      app.answers[qid + '_skip'] = skip;
+      if (skip) app.answers[qid] = {};
+      applyB2State();
+      scheduleSave();
+      clearQuestionError(qid);
+      return;
+    }
+
+    if (target.type === 'radio') {
+      const row = target.getAttribute('data-row');
+      if (row) {
+        if (!app.answers[qid]) app.answers[qid] = {};
+        app.answers[qid][row] = Number(target.value);
+        const rowEl = target.closest('.matrix-row');
+        if (rowEl) {
+          const q = findQuestion(qid);
+          const out = rowEl.querySelector('.row-value');
+          if (out && q) out.textContent = target.value + ' · ' + q.question.scale[Number(target.value) - 1];
+        }
+      } else {
+        app.answers[qid] = target.value;
+        if (qid === 'B1') applyB2State();
+      }
+      syncInputClasses(target);
+      clearQuestionError(qid);
+      scheduleSave();
+      return;
+    }
+
+    if (target.type === 'checkbox') {
+      const group = target.closest('.option-grid');
+      if (!group) return;
+      const q = findQuestion(qid);
+      if (!q) return;
+      const checked = $$('input[type="checkbox"]', group).filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+
+      if (q.question.exclusive) {
+        if (target.checked && q.question.exclusive.indexOf(target.value) !== -1) {
+          $$('input[type="checkbox"]', group).forEach(function (x) {
+            if (x !== target) x.checked = false;
+          });
+          app.answers[qid] = [target.value];
+        } else {
+          $$('input[type="checkbox"]', group).forEach(function (x) {
+            if (q.question.exclusive.indexOf(x.value) !== -1) x.checked = false;
+          });
+          app.answers[qid] = $$('input[type="checkbox"]', group).filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+        }
+      } else {
+        app.answers[qid] = checked;
+      }
+      $$('input[type="checkbox"]', group).forEach(function (x) {
+        const label = x.closest('.option');
+        if (label) label.classList.toggle('is-checked', x.checked);
+      });
+      applyD9State();
+      clearQuestionError(qid);
+      scheduleSave();
+      return;
+    }
+
+    if (target.type === 'text') {
+      const otherFor = target.getAttribute('data-other-for');
+      if (otherFor) {
+        app.answers[otherFor + '_other'] = target.value;
+        clearQuestionError(otherFor);
+        scheduleSave();
+      }
+      return;
+    }
+
+    if (target.tagName === 'TEXTAREA') {
+      app.answers[qid] = target.value;
+      const count = document.getElementById(qid + 'Count');
+      if (count) count.textContent = String(target.value.length);
+      clearQuestionError(qid);
+      scheduleSave();
+    }
+  }
+
+  function syncInputClasses(target) {
+    if (target.type === 'radio') {
+      const name = target.name;
+      $$('input[type="radio"][name="' + name + '"]').forEach(function (input) {
+        const holder = input.closest('.option, .scale-cell');
+        if (holder) holder.classList.toggle('is-checked', input.checked);
+      });
+    } else if (target.type === 'checkbox') {
+      const holder = target.closest('.option');
+      if (holder) holder.classList.toggle('is-checked', target.checked);
+    }
+  }
+
+  function applyB2State() {
+    const qEl = document.querySelector('.question[data-qid="B2"]');
+    if (!qEl) return;
+    const matrix = document.getElementById('matrix-B2');
+    const skip = !!app.answers.B2_skip;
+    const levelNote = document.getElementById('b2LevelNote');
+    const skippedNote = document.getElementById('b2SkippedNote');
+    const levelUnknown = app.answers.B1 === '完全不懂';
+
+    if (matrix) matrix.hidden = skip;
+    $$('input[type="radio"][data-qid="B2"]').forEach(function (input) { input.disabled = skip; });
+    if (skippedNote) skippedNote.hidden = !skip;
+    if (levelNote) levelNote.hidden = !(levelUnknown && !skip);
+    const skipInput = document.getElementById('B2_skip');
+    if (skipInput) skipInput.checked = skip;
+    if (qEl) qEl.classList.toggle('is-skipped', skip);
+  }
+
+  function applyD9State() {
+    const wrap = document.getElementById('other-wrap-D9');
+    const input = document.getElementById('D9_other');
+    if (!wrap || !input) return;
+    const checked = Array.isArray(app.answers.D9) && app.answers.D9.indexOf('其他') !== -1;
+    wrap.hidden = !checked;
+    if (!checked) {
+      input.value = '';
+      app.answers.D9_other = '';
+    } else {
+      input.value = app.answers.D9_other || '';
+    }
+  }
+
+  /* ---------- validation ---------- */
+  function validateQuestion(q, silent) {
+    const value = app.answers[q.id];
+    if (q.type === 'single') {
+      if (q.required !== false && !value) return '请选择一个选项';
+      return '';
+    }
+    if (q.type === 'multi') {
+      if (q.required !== false && (!Array.isArray(value) || value.length === 0)) return '请至少选择一项';
+      if (q.other && Array.isArray(value) && value.indexOf(q.other.value) !== -1) {
+        const other = (app.answers[q.other.key] || '').trim();
+        if (!other) return '请填写“其他”的具体内容';
+      }
+      return '';
+    }
+    if (q.type === 'textarea') {
+      if (q.required !== false && !(value || '').trim()) return '请填写你的回答';
+      return '';
+    }
+    if (q.type === 'matrix') {
+      if (q.id === 'B2' && (app.answers.B2_skip || app.answers.B1 === '完全不懂')) return '';
+      const obj = value && typeof value === 'object' ? value : {};
+      const missing = q.rows.filter(function (row) { return !obj[row.key]; });
+      if (missing.length) {
+        if (q.id === 'C2') return '还有 ' + missing.length + ' 个场景没有选择';
+        if (q.id === 'B2') return '还有 ' + missing.length + ' 项经历没有选择；如从未尝试，请勾选下方选项';
+        return '还有 ' + missing.length + ' 项没有评价';
+      }
+      return '';
+    }
+    return '';
+  }
+
+  function isSectionComplete(index, silent) {
+    return SECTIONS[index].questions.every(function (q) { return !validateQuestion(q, true); });
+  }
+
+  function clearQuestionError(qid) {
+    const qEl = document.querySelector('.question[data-qid="' + qid + '"]');
+    if (!qEl) return;
+    qEl.classList.remove('has-error');
+    const err = qEl.querySelector('.error-msg');
+    if (err) { err.textContent = ''; err.hidden = true; }
+  }
+  function clearAllErrors() {
+    $$('.question.has-error').forEach(function (qEl) {
+      qEl.classList.remove('has-error');
+      const err = qEl.querySelector('.error-msg');
+      if (err) { err.textContent = ''; err.hidden = true; }
+    });
+  }
+  function setQuestionError(qid, message) {
+    const qEl = document.querySelector('.question[data-qid="' + qid + '"]');
+    if (!qEl) return;
+    qEl.classList.add('has-error');
+    const err = qEl.querySelector('.error-msg');
+    if (err) { err.textContent = message; err.hidden = false; }
+  }
+
+  function validateSection(index, opts) {
+    const options = opts || {};
+    const section = SECTIONS[index];
+    let count = 0;
+    let firstQid = null;
+    section.questions.forEach(function (q) {
+      const msg = validateQuestion(q);
+      if (msg) {
+        count++;
+        if (!firstQid) firstQid = q.id;
+        if (!options.silent) setQuestionError(q.id, msg);
+      } else if (!options.silent) {
+        clearQuestionError(q.id);
+      }
+    });
+    if (options.silent) return count === 0;
+    return { ok: count === 0, count: count, firstQid: firstQid };
+  }
+
+  function validateAll() {
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const r = validateSection(i, { silent: true });
+      if (!r) {
+        return { ok: false, sectionIndex: i };
+      }
+    }
+    return { ok: true };
+  }
+
+  function focusQuestion(qid) {
+    const qEl = document.querySelector('.question[data-qid="' + qid + '"]');
+    if (!qEl) return;
+    const other = qEl.querySelector('input[type="text"]');
+    const otherVisible = other && !other.closest('[hidden]');
+    const target = otherVisible ? other : qEl.querySelector('input:not(:disabled), textarea, button');
+    try {
+      qEl.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    } catch (e) { qEl.scrollIntoView(); }
+    if (target) setTimeout(function () { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }, 260);
+  }
+
+  /* ---------- navigation ---------- */
+  function goToSection(index, scroll) {
+    if (index < 0 || index >= SECTIONS.length) return;
+    app.current = index;
+    if (index > app.maxVisited) app.maxVisited = index;
+    renderChrome();
+    scheduleSave();
+    if (scroll !== false) {
+      const card = $('#card');
+      if (window.innerWidth <= 1120 && card) {
+        try {
+          window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 12, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+        } catch (e) { card.scrollIntoView(); }
+      }
+    }
+  }
+
+  function handleNext() {
+    if (submitting) return;
+    const result = validateSection(app.current);
+    if (!result.ok) {
+      toast('还有 ' + result.count + ' 题没有完成，再检查一下～');
+      if (result.firstQid) focusQuestion(result.firstQid);
+      return;
+    }
+    if (app.current < SECTIONS.length - 1) {
+      goToSection(app.current + 1, true);
+    } else {
+      submitSurvey();
+    }
+  }
+
+  function handlePrev() {
+    if (submitting) return;
+    if (app.current > 0) goToSection(app.current - 1, true);
+  }
+
+  /* ---------- submission ---------- */
+  function buildDisplay() {
+    const display = {};
+    SECTIONS.forEach(function (section) {
+      section.questions.forEach(function (q) {
+        const key = q.code + ' ' + (q.short || q.title);
+        if (q.type === 'single') {
+          display[key] = app.answers[q.id] || '（未填）';
+        } else if (q.type === 'multi') {
+          const list = Array.isArray(app.answers[q.id]) ? app.answers[q.id].slice() : [];
+          if (q.other && list.indexOf(q.other.value) !== -1) {
+            const text = (app.answers[q.other.key] || '').trim();
+            const idx = list.indexOf(q.other.value);
+            list[idx] = q.other.value + '：' + (text || '（未填写）');
+          }
+          display[key] = list.length ? list.join('、') : '（未填）';
+        } else if (q.type === 'matrix') {
+          if (q.id === 'B2' && app.answers.B2_skip) {
+            display[key] = '已跳过（从未尝试用粤语交流）';
+            return;
+          }
+          const obj = app.answers[q.id] || {};
+          const parts = q.rows.map(function (row) {
+            const v = obj[row.key];
+            return (row.code ? row.code + ' ' : '') + row.label + '：' + (v ? q.scale[v - 1] : '（未选）');
+          });
+          display[key] = parts.join('；');
+        } else if (q.type === 'textarea') {
+          display[key] = (app.answers[q.id] || '').trim() || '（未填写）';
+        }
+      });
+    });
+    return display;
+  }
+
+  function buildPayload() {
+    const now = new Date();
+    const durationSec = Math.max(1, Math.round((now.getTime() - new Date(app.startedAt).getTime()) / 1000));
+    return {
+      survey: '广州大学生粤语使用调查',
+      version: CONFIG.surveyVersion,
+      id: app.id,
+      submittedAt: now.toISOString(),
+      durationSec: durationSec,
+      answers: JSON.parse(JSON.stringify(app.answers)),
+      display: buildDisplay(),
+      meta: { mode: CONFIG.mode, language: 'zh-CN' }
+    };
+  }
+
+  function formatPayloadText(payload) {
+    const lines = [];
+    lines.push('【粤语调查】新作答');
+    lines.push('编号：' + payload.id);
+    lines.push('时间：' + formatDate(payload.submittedAt));
+    lines.push('用时：' + formatDuration(payload.durationSec));
+    lines.push('————————————');
+    Object.keys(payload.display).forEach(function (key) {
+      lines.push(key + '：' + payload.display[key]);
+    });
+    return lines.join('\n');
+  }
+
+  async function postFeishu(payload) {
+    const text = formatPayloadText(payload);
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, CONFIG.requestTimeoutMs);
+    try {
+      const res = await fetch(CONFIG.feishuWebhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ msg_type: 'text', content: { text: text } }),
+        signal: controller.signal
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json().catch(function () { return null; });
+      if (data && data.code !== undefined && data.code !== 0) throw new Error(data.msg || '飞书返回错误');
+      if (data && data.StatusCode !== undefined && data.StatusCode !== 0) throw new Error(data.StatusMsg || '飞书返回错误');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function postEndpoint(payload) {
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, CONFIG.requestTimeoutMs);
+    try {
+      const res = await fetch(CONFIG.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function submitSurvey() {
+    if (submitting) return;
+    const all = validateAll();
+    if (!all.ok) {
+      goToSection(all.sectionIndex, true);
+      setTimeout(function () {
+        const r = validateSection(all.sectionIndex);
+        if (r.firstQid) focusQuestion(r.firstQid);
+      }, 60);
+      toast('前面还有题目没有完成，已帮你跳转过去。');
+      return;
+    }
+
+    const payload = buildPayload();
+    app.lastPayload = payload;
+    submitting = true;
+    renderChrome();
+    const next = $('#nextBtn');
+    const oldText = next.innerHTML;
+    const hasRemote = (CONFIG.mode === 'feishu' && !!CONFIG.feishuWebhook) ||
+      (CONFIG.mode === 'endpoint' && !!CONFIG.endpoint);
+    next.innerHTML = hasRemote ? '正在提交…' : '正在保存…';
+    try {
+      if (CONFIG.mode === 'feishu' && CONFIG.feishuWebhook) {
+        await postFeishu(payload);
+      } else if (CONFIG.mode === 'endpoint' && CONFIG.endpoint) {
+        await postEndpoint(payload);
+      }
+      finalize(payload, { remote: hasRemote, error: null });
+    } catch (err) {
+      const message = err && err.name === 'AbortError'
+        ? '请求超时，可能是网络不稳定。'
+        : (err && err.message ? err.message : '网络请求失败。');
+      finalize(payload, { remote: false, error: message });
+    } finally {
+      submitting = false;
+      renderChrome();
+      next.innerHTML = oldText;
+    }
+  }
+
+  async function retrySubmit() {
+    if (submitting || !app.lastPayload) return;
+    submitting = true;
+    renderChrome();
+    const btn = $('#retryBtn');
+    const old = btn.textContent;
+    btn.textContent = '正在重试…';
+    try {
+      if (CONFIG.mode === 'feishu' && CONFIG.feishuWebhook) {
+        await postFeishu(app.lastPayload);
+      } else if (CONFIG.mode === 'endpoint' && CONFIG.endpoint) {
+        await postEndpoint(app.lastPayload);
+      } else {
+        throw new Error('当前是本地模式，没有配置提交接口。');
+      }
+      finalize(app.lastPayload, { remote: true, error: null });
+      toast('提交成功，感谢！');
+    } catch (err) {
+      const message = err && err.name === 'AbortError'
+        ? '请求超时，可能是网络不稳定。'
+        : (err && err.message ? err.message : '网络请求失败。');
+      finalize(app.lastPayload, { remote: false, error: message });
+      toast('还是没能提交，请下载作答文件发给调查员。');
+    } finally {
+      submitting = false;
+      btn.textContent = old;
+      renderChrome();
+    }
+  }
+
+  function finalize(payload, status) {
+    app.submitted = true;
+    payload.meta = payload.meta || {};
+    payload.meta.remote = !!(status && status.remote);
+    payload.meta.submitError = status && status.error ? status.error : null;
+    app.lastPayload = payload;
+    storeSubmission(payload);
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    renderDone(payload, status);
+  }
+
+  function renderDone(payload, status) {
+    $('#surveyForm').hidden = true;
+    $('#doneView').hidden = false;
+    $('#doneTitle').textContent = status && status.error
+      ? '作答已保存，还差最后一步。'
+      : '多谢你，帮咗我哋一个大忙。';
+    $('#doneSub').textContent = status && status.error
+      ? '自动提交没有成功，但你的作答已经保存在本机。请下载作答文件发给调查员，或稍后重试。'
+      : '你的作答已经记录。每一份认真回答，都会让这份课程调查更接近真实。';
+
+    const chips = [];
+    if (payload.answers.A1) chips.push('<span class="summary-chip">年级 <b>' + escapeHtml(payload.answers.A1) + '</b></span>');
+    if (payload.answers.B1) chips.push('<span class="summary-chip">粤语水平 <b>' + escapeHtml(payload.answers.B1) + '</b></span>');
+    if (payload.answers.A2) chips.push('<span class="summary-chip">成长地区 <b>' + escapeHtml(shortRegion(payload.answers.A2)) + '</b></span>');
+    chips.push('<span class="summary-chip">用时 <b>' + formatDuration(payload.durationSec) + '</b></span>');
+    $('#doneSummary').innerHTML = chips.join('');
+
+    const statusEl = $('#submitStatus');
+    statusEl.className = 'submit-status';
+    if (status && status.error) {
+      statusEl.classList.add('is-error');
+      statusEl.innerHTML = '<strong>自动提交失败：</strong>' + escapeHtml(status.error) +
+        '<br>你的作答已保存在本机。请下载 JSON 文件，通过微信或邮件发给调查员；也可以点“重试提交”。';
+    } else if (status && status.remote) {
+      statusEl.classList.add('is-ok');
+      statusEl.innerHTML = '<strong>已成功提交。</strong>你的回答已发送给调查员，不需要再回传文件。';
+    } else {
+      statusEl.innerHTML = '<strong>本页为离线版：</strong>作答只保存在你的浏览器中，没有上传到任何服务器。请下载作答文件，通过微信或邮件发给调查员；也可以复制作答文本直接发送。';
+    }
+
+    $('#retryBtn').hidden = !(status && status.error) || CONFIG.mode === 'local';
+    $('#downloadBtn').hidden = false;
+    $('#copyBtn').hidden = false;
+    renderChrome();
+    $('#doneView').scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* ---------- download / copy ---------- */
+  function downloadPayload() {
+    const payload = app.lastPayload || buildPayload();
+    const filename = '粤语调查作答_' + payload.id + '.json';
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+    toast('作答文件已开始下载，请发送给调查员。');
+  }
+
+  async function copyPayload() {
+    const payload = app.lastPayload || buildPayload();
+    const text = formatPayloadText(payload);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      toast('作答文本已复制，可以直接粘贴发送。');
+    } catch (e) {
+      toast('复制失败，请长按选择文本，或下载作答文件。');
+    }
+  }
+
+  /* ---------- test tools ---------- */
+  function pickOne(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function randomLikert() {
+    return 1 + Math.floor(Math.random() * 5);
+  }
+  function makeRandomAnswers() {
+    const a = {};
+    a.A1 = pickOne(findQuestion('A1').question.options);
+    a.A2 = pickOne(findQuestion('A2').question.options);
+    a.A3 = pickOne(findQuestion('A3').question.options);
+    a.A4 = shuffle(findQuestion('A4').question.options).slice(0, 1 + Math.floor(Math.random() * 2));
+    a.B1 = pickOne(findQuestion('B1').question.options);
+    a.B2 = {};
+    findQuestion('B2').question.rows.forEach(function (row) { a.B2[row.key] = randomLikert(); });
+    a.C1 = pickOne(findQuestion('C1').question.options);
+    a.C2 = {};
+    findQuestion('C2').question.rows.forEach(function (row) { a.C2[row.key] = randomLikert(); });
+    a.C3 = pickOne(findQuestion('C3').question.options);
+    a.D = {};
+    findQuestion('D').question.rows.forEach(function (row) { a.D[row.key] = randomLikert(); });
+    const d9 = findQuestion('D9').question.options;
+    if (Math.random() < 0.14) {
+      a.D9 = ['目前没有明显的使用障碍'];
+    } else {
+      const pool = d9.filter(function (x) { return x !== '目前没有明显的使用障碍'; });
+      a.D9 = shuffle(pool).slice(0, 1 + Math.floor(Math.random() * 3));
+      if (a.D9.indexOf('其他') !== -1) a.D9_other = '测试填写：怕自己讲得不标准';
+    }
+    a.E = {};
+    findQuestion('E').question.rows.forEach(function (row) { a.E[row.key] = randomLikert(); });
+    a.E6 = pickOne(findQuestion('E6').question.options);
+    a.F1 = Math.random() < 0.68
+      ? pickOne([
+          '有一次在菜市场用粤语问价，阿姨放慢语速教我讲“几多钱”，当时觉得有点紧张，但也很温暖。',
+          '和本地同学去吃饭，他们用粤语点单，我基本只能听懂一半，后来他们主动换成普通话，我有点不好意思。',
+          '在天河城问路，我用粤语说了一句“唔该”，对方很自然地用粤语回答，那一刻觉得自己和这座城市近了一点。',
+          '兼职时接待一位讲粤语的客人，我一时接不上话，同事帮我解了围；之后我开始跟着短视频学几句常用语。'
+        ])
+      : '';
+    return a;
+  }
+  function randomFill() {
+    app.answers = makeRandomAnswers();
+    app.current = SECTIONS.length - 1;
+    app.maxVisited = SECTIONS.length - 1;
+    app.submitted = false;
+    app.lastPayload = null;
+    app.startedAt = new Date(Date.now() - 185000).toISOString();
+    $('#doneView').hidden = true;
+    $('#surveyForm').hidden = false;
+    renderAll();
+    setTimeout(function () {
+      const card = $('#card');
+      try { window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 12, behavior: 'smooth' }); }
+      catch (e) { card.scrollIntoView(); }
+    }, 80);
+    toast('已随机填完，点“提交问卷”即可测试。');
+  }
+  function generateDemoData(count) {
+    const n = Math.max(1, Math.min(50, Number(count) || 20));
+    const list = [];
+    const base = Date.now();
+    for (let i = 0; i < n; i++) {
+      const answers = makeRandomAnswers();
+      const saved = app.answers;
+      app.answers = answers;
+      const display = buildDisplay();
+      app.answers = saved;
+      list.push({
+        survey: '广州大学生粤语使用调查（测试）',
+        version: CONFIG.surveyVersion,
+        id: 'TEST-DEMO-' + base.toString(36).toUpperCase() + '-' + i,
+        submittedAt: new Date(base - Math.floor(Math.random() * 7 * 24 * 3600 * 1000)).toISOString(),
+        durationSec: 95 + Math.floor(Math.random() * 240),
+        answers: answers,
+        display: display,
+        meta: { mode: 'test', language: 'zh-CN', remote: false, submitError: null, demo: true }
+      });
+    }
+    try {
+      const existing = JSON.parse(localStorage.getItem(SUBMISSIONS_KEY) || '[]');
+      const merged = (Array.isArray(existing) ? existing : []).concat(list).slice(-200);
+      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(merged));
+      toast('已生成 ' + n + ' 份演示数据，打开“测试统计”查看。');
+    } catch (e) {
+      toast('浏览器存储空间不足，演示数据没有保存。');
+    }
+  }
+  function clearTestData() {
+    if (!window.confirm('清空本测试页的草稿、作答和演示数据？正式版数据不会受影响。')) return;
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(SUBMISSIONS_KEY);
+      localStorage.removeItem(LAST_KEY);
+    } catch (e) {}
+    app.answers = {};
+    app.current = 0;
+    app.maxVisited = 0;
+    app.startedAt = new Date().toISOString();
+    app.id = makeId();
+    app.submitted = false;
+    app.lastPayload = null;
+    $('#doneView').hidden = true;
+    $('#surveyForm').hidden = false;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('测试数据已清空，可以重新开始。');
+  }
+
+  /* ---------- reset / restore ---------- */
+  function resetSurvey() {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(LAST_KEY);
+    } catch (e) {}
+    app.answers = {};
+    app.current = 0;
+    app.maxVisited = 0;
+    app.startedAt = new Date().toISOString();
+    app.id = makeId();
+    app.submitted = false;
+    app.lastPayload = null;
+    $('#doneView').hidden = true;
+    $('#surveyForm').hidden = false;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+    toast('已开始一份新的问卷。');
+  }
+
+  function showLastIfAny() {
+    try {
+      const raw = localStorage.getItem(LAST_KEY);
+      if (!raw) return false;
+      const payload = JSON.parse(raw);
+      if (!payload || !payload.id) return false;
+      const meta = payload.meta || {};
+      app.lastPayload = payload;
+      app.submitted = true;
+      renderDone(payload, {
+        remote: !!meta.remote,
+        error: meta.submitError || null,
+        restored: true
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    const restoredDraft = loadDraft();
+    renderAll();
+    applyB2State();
+    applyD9State();
+
+    $('#surveyForm').addEventListener('change', handleChange);
+    $('#surveyForm').addEventListener('input', function (ev) {
+      const t = ev.target;
+      if (t && (t.tagName === 'TEXTAREA' || t.type === 'text')) handleChange(ev);
+    });
+    $('#nextBtn').addEventListener('click', handleNext);
+    $('#prevBtn').addEventListener('click', handlePrev);
+    $('#downloadBtn').addEventListener('click', downloadPayload);
+    $('#copyBtn').addEventListener('click', copyPayload);
+    $('#retryBtn').addEventListener('click', retrySubmit);
+    $('#againBtn').addEventListener('click', function () {
+      if (app.answers && Object.keys(app.answers).length && !app.submitted) {
+        if (!window.confirm('重新开始会清空当前填写的内容，确定吗？')) return;
+      }
+      resetSurvey();
+    });
+    $('#backTop').addEventListener('click', function (ev) {
+      ev.preventDefault();
+      window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+    });
+    const closeTestTools = function () {
+      const box = document.querySelector('.test-tools');
+      if (box) box.open = false;
+    };
+    if ($('#randomFillBtn')) $('#randomFillBtn').addEventListener('click', function () { closeTestTools(); randomFill(); });
+    if ($('#demoDataBtn')) $('#demoDataBtn').addEventListener('click', function () { closeTestTools(); generateDemoData(20); });
+    if ($('#clearTestBtn')) $('#clearTestBtn').addEventListener('click', function () { closeTestTools(); clearTestData(); });
+
+    if (restoredDraft) {
+      toast('已恢复上次填写进度。');
+      setTimeout(function () {
+        const qEl = document.querySelector('.question');
+        if (qEl && window.innerWidth <= 1120) {
+          try { window.scrollTo({ top: $('#card').getBoundingClientRect().top + window.pageYOffset - 12, behavior: 'auto' }); } catch (e) {}
+        }
+      }, 100);
+    }
+
+    // Warn once if a remote mode is selected without an address.
+    if (CONFIG.mode === 'feishu' && !CONFIG.feishuWebhook) {
+      console.warn('[问卷] 已选择 feishu 模式，但 feishuWebhook 为空，将按本地模式处理。');
+    }
+    if (CONFIG.mode === 'endpoint' && !CONFIG.endpoint) {
+      console.warn('[问卷] 已选择 endpoint 模式，但 endpoint 为空，将按本地模式处理。');
+    }
+
+    window.addEventListener('beforeunload', function () {
+      if (!app.submitted && Object.keys(app.answers).length) saveDraft();
+    });
+
+    // Expose a small debug handle for local testing / embedding.
+    window.__yueSurvey = {
+      getState: function () { return JSON.parse(JSON.stringify(app)); },
+      sections: SECTIONS,
+      goToSection: goToSection,
+      validateAll: validateAll,
+      reset: resetSurvey,
+      fillRandom: randomFill,
+      generateDemoData: generateDemoData,
+      clearTestData: clearTestData,
+      version: CONFIG.surveyVersion
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

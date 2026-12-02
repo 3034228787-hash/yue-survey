@@ -6,11 +6,14 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `index.html` | 问卷本体（HTML + CSS + JS 全部内联，可单独发送） |
-| `admin.html` | 调查员统计后台（读取本机作答、导入 JSON、导出 CSV） |
+| `index.html` | 正式问卷（HTML + CSS + JS 全部内联，可单独发送） |
+| `test.html` | 测试版问卷（独立存储、测试横幅、随机填答/演示数据工具） |
+| `admin.html` | 统计后台；加 `?test=1` 只看测试数据 |
 | `README.md` | 本说明 |
 
-在线版地址：**https://3034228787-hash.github.io/yue-survey/**（已部署）
+在线版地址：**https://3034228787-hash.github.io/yue-survey/**（当前临时地址；不想用 `github.io` 见下文“不用 github.io 域名”）
+
+测试版：同一目录下的 `test.html`；测试后台：`admin.html?test=1`。
 
 ## 特点
 
@@ -31,6 +34,20 @@
 
 > `index.html` 是单文件应用，也可以直接作为文件发送。`admin.html` 需要和 `index.html` 放在同一目录（或单独打开后手动导入 JSON）。  
 > 如果直接双击 `file://` 打开，不同浏览器对本地存储的隔离规则不一致，后台可能读不到问卷页的本地数据；这种情况请改用“导入 JSON”，或通过本地服务器/在线地址访问。
+
+## 测试版 `test.html`
+
+测试版和正式版题目完全一致，但使用独立的存储键，**不会污染正式作答**。
+
+- 顶部有醒目的“测试模式”横幅：本次提交只用于验证，不计入正式样本。
+- 固定 `local` 模式，不会把测试作答发到飞书或自建接口。
+- 右上角“测试工具”：
+  - **随机填完**：自动填好整套题，直接跳到提交页，方便快速检查提交流程；
+  - **生成 20 份演示数据**：写入测试专用的 `localStorage`，用于预览统计后台的图表；
+  - **清空测试数据**：只清测试键，正式数据不受影响；
+  - **查看测试统计**：打开 `admin.html?test=1`。
+- 测试页带 `noindex`，不会被搜索引擎收录。
+- 测试后台顶部会显示“测试数据”，导出的文件名也带“测试”字样。
 
 ## 数据怎么收：三种模式
 
@@ -140,11 +157,39 @@ app.listen(3000);
 - 导入支持单条对象、数组，或 `{ "responses": [...] }` 包；按 `id` 去重。
 - CSV 带 BOM，Excel 直接打开不乱码。
 
+## 不用 `github.io` 域名
+
+可以。分三种情况：
+
+### 方案 A：绑定自己的域名（最省事，仍然托管在 GitHub Pages）
+
+链接会从 `3034228787-hash.github.io/yue-survey/` 变成 `yue.你的域名.com`，页面代码和部署方式完全不变。
+
+1. 在域名 DNS 里加一条 CNAME：`yue` → `3034228787-hash.github.io`。
+2. 仓库 Settings → Pages → Custom domain，填入 `yue.你的域名.com`。
+3. 等 DNS 生效，勾选 Enforce HTTPS。
+
+> 这能解决“域名不好看”的问题，但如果你的目标是**完全摆脱 GitHub 在国内的访问波动**，仍需方案 B。
+
+### 方案 B：国内静态托管（真正不依赖 GitHub）
+
+把 `web/` 里的 `index.html`、`test.html`、`admin.html` 上传到：
+
+- **Gitee Pages**：`https://<用户名>.gitee.io/<仓库名>/`，国内访问稳定；需要 Gitee 账号并完成实名认证。
+- **腾讯云 COS / 阿里云 OSS**：开启静态网站托管，绑定自有域名；需要云账号。
+- **腾讯云 EdgeOne Pages**、学校/院系 Web 服务器（Nginx 放目录即可）。
+
+这些平台都只需要托管静态文件，不需要 Node、数据库或反向代理。页面里的 `localStorage`、导入导出功能照常工作。
+
+### 方案 C：免费二级域名
+
+例如 `is-a.dev`、`js.org` 等，需要向对应 GitHub 仓库提 PR 并通过审核；域名解析仍指向 GitHub Pages，**不能解决 GitHub 本身的访问问题**，只适合换一个更好看的域名。不建议作为唯一方案。
+
 ## 部署
 
 ### GitHub Pages（当前使用）
 
-1. 新建一个公开仓库，把 `web/` 里的 `index.html`、`admin.html`、`README.md` 推到 `main`。
+1. 新建一个公开仓库，把 `web/` 里的 `index.html`、`test.html`、`admin.html`、`README.md` 推到 `main`。
 2. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`，目录 `/ (root)`。
 3. 等待 1—2 分钟，访问 `https://<用户名>.github.io/<仓库名>/`。
 
