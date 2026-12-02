@@ -10,7 +10,7 @@
 | `admin.html` | 调查员统计后台（读取本机作答、导入 JSON、导出 CSV） |
 | `README.md` | 本说明 |
 
-在线版地址：**https://3034228787-hash.github.io/yue-survey/**（部署后生效）
+在线版地址：**https://3034228787-hash.github.io/yue-survey/**（已部署）
 
 ## 特点
 
