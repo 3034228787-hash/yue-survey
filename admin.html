@@ -773,7 +773,10 @@
     });
     const refreshRemote = $('#refreshRemoteBtn');
     if (refreshRemote) refreshRemote.addEventListener('click', fetchRemoteTest);
-    if (TEST_MODE) fetchRemoteTest();
+    if (TEST_MODE) {
+      fetchRemoteTest();
+      setInterval(fetchRemoteTest, 15000);
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
